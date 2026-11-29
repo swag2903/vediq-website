@@ -276,7 +276,34 @@ async function sendEmailViaResend(toEmail, otpCode, apiKey, token = "") {
       })
     });
     
-    const data = await resp.json().catch(() => ({}));
+    let data = await resp.json().catch(() => ({}));
+
+    // If custom domain is unverified, automatically fallback to Resend's pre-verified test sender onboarding@resend.dev
+    if (!resp.ok && (data.message?.includes("domain") || data.message?.includes("verify") || resp.status === 403)) {
+      console.warn("Retrying Resend delivery using pre-verified sender onboarding@resend.dev...");
+      try {
+        const retryResp = await fetch("https://api.resend.com/emails", {
+          method: "POST",
+          headers: {
+            "Content-Type": "application/json",
+            "Authorization": `Bearer ${apiKey}`
+          },
+          body: JSON.stringify({
+            from: "VedIQ Academy <onboarding@resend.dev>",
+            reply_to: replyTo,
+            to: [toEmail],
+            subject: emailSubject,
+            html: emailHtml
+          })
+        });
+        const retryData = await retryResp.json().catch(() => ({}));
+        if (retryResp.ok && retryData && retryData.id) {
+          return { success: true, messageId: retryData.id, provider: "Resend (onboarding@resend.dev)" };
+        }
+      } catch (retryErr) {
+        console.warn("Retry failed:", retryErr);
+      }
+    }
 
     if (resp.ok && data && data.id) {
       return { success: true, messageId: data.id, provider: "Resend" };

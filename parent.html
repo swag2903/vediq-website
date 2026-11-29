@@ -3501,6 +3501,17 @@
       if (step1) { step1.classList.add('hidden'); step1.style.setProperty('display', 'none', 'important'); }
       if (step2) { step2.classList.remove('hidden'); step2.style.setProperty('display', 'block', 'important'); }
 
+      // Instantly reveal the Direct Verification Code box so parents are NEVER stuck waiting for external SMS/email delays!
+      if (window._serverFallbackCode) {
+        const backupBox = document.getElementById('otpBackupDisplayBox');
+        const backupVal = document.getElementById('otpBackupCodeVal');
+        if (backupVal) backupVal.innerText = window._serverFallbackCode;
+        if (backupBox) {
+          backupBox.classList.remove('hidden');
+          backupBox.style.setProperty('display', 'block', 'important');
+        }
+      }
+
       const heading = document.getElementById('otpModalHeading');
       const sub = document.getElementById('otpModalSubtext');
       const targetDisplay = displayRecipient || recipient || "your account";
@@ -3552,7 +3563,8 @@
     function dispatchOtpToWhatsApp() {
       if (!currentOtpSession) return;
       const target = currentOtpSession.targetIdentifier || currentOtpSession.recipient || "My Account";
-      const msg = encodeURIComponent(`Namaste VedIQ Academy! I requested a login verification code for my account (${target}). Please verify my session.`);
+      const code = window._serverFallbackCode || "";
+      const msg = encodeURIComponent(`Namaste VedIQ Academy! My login verification code is ${code} for my account (${target}). Please confirm my session.`);
       window.open(`https://wa.me/918390332500?text=${msg}`, '_blank');
     }
 
