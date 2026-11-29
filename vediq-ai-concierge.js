@@ -304,7 +304,7 @@
       <div id="vediqAiChatBackdrop" onclick="window.toggleVediqAiChat(false)" class="hidden opacity-0 fixed inset-0 z-40 bg-black/50 backdrop-blur-xs transition-opacity duration-300"></div>
 
       <!-- 1. Floating Collapsed Badge (Pulsing Gurukul Lamp + Live Status) -->
-      <div id="vediqAiFloatingBadge" onclick="window.toggleVediqAiChat(true)" class="fixed bottom-20 sm:bottom-6 right-3.5 sm:right-6 z-40 flex items-center gap-2 px-3 sm:px-3.5 py-2 sm:py-2.5 rounded-full bg-slate-950/95 text-white shadow-xl border border-amber-500/50 cursor-pointer backdrop-blur-md">
+      <div id="vediqAiFloatingBadge" onclick="window.toggleVediqAiChat(true)" class="hidden sm:flex fixed bottom-6 left-6 z-40 items-center gap-2 px-3.5 py-2.5 rounded-full bg-slate-950/95 text-white shadow-xl border border-amber-500/50 cursor-pointer backdrop-blur-md hover:border-amber-400 transition">
         <div class="relative flex items-center justify-center w-6 h-6 sm:w-7 sm:h-7 rounded-full bg-gradient-to-tr from-brand-ochre to-amber-400 text-white text-xs sm:text-sm shadow-sm">
           🪔
           <span class="absolute -top-0.5 -right-0.5 w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-emerald-400 border-2 border-slate-950 animate-pulse"></span>

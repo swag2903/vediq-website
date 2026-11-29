@@ -629,15 +629,16 @@
         </div>
       </a>
 
-      <!-- Desktop Links -->
-      <nav class="hidden lg:flex items-center gap-8 text-xs font-semibold uppercase tracking-wider text-brand-muted">
-        <a href="#system" class="hover:text-brand-ochre transition">1-Hour Daily</a>
+      <!-- Desktop Links: Refined Workflow -->
+      <nav class="hidden lg:flex items-center gap-7 text-xs font-semibold uppercase tracking-wider text-brand-muted">
+        <a href="#system" class="hover:text-brand-ochre transition">1-Hour Ritual</a>
         <a href="#curriculum" class="hover:text-brand-ochre transition">10-Year Roadmap</a>
-        <a href="#scripts" class="hover:text-brand-ochre transition">Teaching Scripts</a>
-        <a href="#plans" class="hover:text-brand-ochre transition font-bold text-brand-ochre">Tuition</a>
-        <a href="parent.html" class="text-brand-ochre hover:text-brand-ochreHover transition flex items-center gap-1 font-bold">Parent App <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-ochre/10 border border-brand-ochre/30">Portal</span></a>
-        <a href="#franchise" class="hover:text-brand-ochre transition">Franchise</a>
-        <a href="#contact" class="hover:text-brand-ochre transition flex items-center gap-1 text-brand-ink font-bold"><span>🤖 Contact &amp; AI Help</span></a>
+        <a href="#app" class="hover:text-brand-ochre transition">Parent App</a>
+        <a href="#workflow" class="text-brand-ochre hover:text-brand-ochreHover transition font-bold">How Demo Works</a>
+        <a href="#plans" class="hover:text-brand-ochre transition">Tuition</a>
+        <a href="parent.html" class="text-brand-ink hover:text-brand-ochre transition flex items-center gap-1 font-bold">Portal <span class="text-[9px] px-1.5 py-0.5 rounded bg-brand-ochre/10 text-brand-ochre border border-brand-ochre/30 font-bold">Login</span></a>
+        <a href="#franchise" class="hover:text-brand-ochre transition">Centers</a>
+        <a href="#contact" class="hover:text-brand-ochre transition flex items-center gap-1 text-brand-ink font-bold"><span>🤖 AI Help</span></a>
       </nav>
 
       <!-- Mobile Button -->
@@ -811,7 +812,7 @@
               Noble Character
             </span>
           </div>
-          <h3 class="text-xl sm:text-2xl font-bold text-brand-ink">Character & Sanskar</h3>
+          <h3 class="text-xl sm:text-2xl font-bold text-brand-ink">Character &amp; Sanskar</h3>
           <p class="text-base text-slate-800 leading-relaxed font-normal">
             Intelligence without ethical roots creates chaos. Daily lessons from the Ramayana, Upanishads, and Panchatatva instill <strong class="text-brand-ink font-semibold">profound respect for parents, humility, courage, and lifelong discipline</strong>.
           </p>
@@ -822,9 +823,6 @@
         </div>
 
       </div>
-
-    </div>
-  </section>
 
     </div>
   </section>
@@ -877,6 +875,25 @@
         <!-- Injected by JavaScript -->
       </div>
 
+      <!-- Standardized Pedagogy Quality Guarantee Banner -->
+      <div class="mt-12 p-6 rounded-2xl bg-white border border-brand-border flex flex-col md:flex-row items-center justify-between gap-6 shadow-xs">
+        <div class="flex items-center gap-4">
+          <div class="w-12 h-12 rounded-xl bg-amber-50 text-brand-ochre flex items-center justify-center text-xl shrink-0 border border-amber-200">
+            📜
+          </div>
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-ochre">Quality Assurance Standard</span>
+            <h4 class="text-sm font-bold text-brand-ink mt-0.5">Word-to-Word Scripted Delivery Across 365 Days</h4>
+            <p class="text-xs text-brand-muted mt-1 max-w-2xl leading-relaxed">
+              Mentors do not improvise. Every single 60-minute session is delivered with scripted psychological precision, warm encouragement, and active student check-ins.
+            </p>
+          </div>
+        </div>
+        <button onclick="openDemoModal()" class="px-5 py-2.5 rounded-xl bg-brand-ink hover:bg-brand-ochre text-white font-bold text-xs uppercase tracking-wider transition shrink-0 shadow-xs">
+          Experience Live in Demo &rarr;
+        </button>
+      </div>
+
     </div>
   </section>
 
@@ -915,195 +932,7 @@
     </div>
   </section>
 
-  <!-- SCRIPT SIMULATOR (Word-to-Word Teacher Reader) -->
-  <section id="scripts" class="py-24 bg-brand-surface border-b border-brand-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6">
-        <div>
-          <span class="text-[11px] font-bold uppercase tracking-widest text-brand-ochre">Complete Teacher Manual</span>
-          <h2 class="mt-2 text-2xl sm:text-3xl font-light text-brand-ink tracking-tight">
-            Word-to-Word Scripted Delivery
-          </h2>
-          <p class="text-xs text-brand-muted mt-1 max-w-lg">
-            Mentors do not improvise. Every lesson is scripted down to the sentence for consistent psychological impact and warmth.
-          </p>
-        </div>
-
-        <!-- Minimal Day Pills -->
-        <div class="flex items-center gap-2 overflow-x-auto pb-2">
-          <button onclick="selectScript(1)" id="sBtn1" class="s-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-ink text-white">Day 1: Surya</button>
-          <button onclick="selectScript(2)" id="sBtn2" class="s-btn px-3 py-1.5 rounded-lg text-xs font-medium text-brand-muted hover:bg-brand-subtle">Day 2: Prana</button>
-          <button onclick="selectScript(3)" id="sBtn3" class="s-btn px-3 py-1.5 rounded-lg text-xs font-medium text-brand-muted hover:bg-brand-subtle">Day 3: Prithvi</button>
-          <button onclick="selectScript(4)" id="sBtn4" class="s-btn px-3 py-1.5 rounded-lg text-xs font-medium text-brand-muted hover:bg-brand-subtle">Day 4: Jal</button>
-          <button onclick="selectScript(8)" id="sBtn8" class="s-btn px-3 py-1.5 rounded-lg text-xs font-medium text-brand-muted hover:bg-brand-subtle">Day 8: Ramayana</button>
-        </div>
-      </div>
-
-      <!-- Script Visual Card -->
-      <div class="rounded-2xl border border-brand-border bg-brand-cream overflow-hidden shadow-subtle">
-        
-        <div class="bg-brand-surface px-6 py-4 border-b border-brand-border flex items-center justify-between text-xs">
-          <div class="flex items-center gap-2">
-            <span class="w-2 h-2 rounded-full bg-brand-ochre"></span>
-            <span id="scriptTitleHeader" class="font-bold text-brand-ink font-mono uppercase tracking-wide">
-              DAY 1 TEACHING FLOW • FOUNDATION STAGE
-            </span>
-          </div>
-          <span class="text-brand-faint">Standardized 60-Minute Script</span>
-        </div>
-
-        <div class="p-6 sm:p-10 space-y-6" id="scriptBody">
-          <!-- Dynamic Script Injected by JS -->
-        </div>
-
-        <div class="p-4 bg-brand-surface border-t border-brand-border flex flex-col sm:flex-row items-center justify-between gap-4 text-xs">
-          <span class="text-brand-muted">Over 365 daily scripted lesson plans included in the Gurukul Curriculum Kit.</span>
-          <button onclick="openDemoModal()" class="font-bold text-brand-ochre hover:text-brand-ochreHover flex items-center gap-1">
-            Experience in Free Demo &rarr;
-          </button>
-        </div>
-
-      </div>
-
-    </div>
-  </section>
-
-  <!-- TUITION PLANS (Minimalist Harmonious Cards with Integrated Payment Gateways) -->
-  <section id="plans" class="py-24 bg-brand-cream border-b border-brand-border">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center max-w-2xl mx-auto mb-16">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-ochre">Investment in Character</span>
-        <h2 class="mt-2 text-3xl font-light text-brand-ink tracking-tight">
-          Simple, Transparent Tuition
-        </h2>
-        <p class="text-xs text-brand-muted mt-2">
-          Less than ₹50 a day to establish unbroken focus and emotional resilience. All Indian & Global payment methods supported.
-        </p>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
-        
-        <!-- Basic -->
-        <div class="ios-card p-8 rounded-2xl bg-brand-surface border border-brand-border flex flex-col justify-between hover:shadow-subtle transition">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Foundation Tier</span>
-            <h3 class="text-lg font-bold text-brand-ink mt-2">Basic Plan</h3>
-            <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-3xl font-display font-bold text-brand-ink">₹999</span>
-              <span class="text-xs text-brand-muted">/ month</span>
-            </div>
-            <p class="text-[11px] text-brand-faint mt-0.5">Approx. ₹33 per day</p>
-
-            <ul class="mt-6 space-y-2.5 text-xs text-brand-muted">
-              <li class="flex items-center gap-2 text-brand-ink">✓ Daily 1-Hour Live Gurukul Session</li>
-              <li class="flex items-center gap-2 text-brand-ink">✓ Guided Surya Namaskar & Breath</li>
-              <li class="flex items-center gap-2 text-brand-ink">✓ Tratak Concentration Drills</li>
-              <li class="flex items-center gap-2 text-brand-ink">✓ Student Daily App Access</li>
-              <li class="flex items-center gap-2 text-brand-faint">✕ Physical Premium Workbook Kit</li>
-            </ul>
-          </div>
-          <div class="mt-8 space-y-2">
-            <button onclick="openPaymentModal('Basic Plan', '₹999')" class="ios-btn w-full py-2.5 rounded-lg text-xs font-bold text-white bg-brand-ink hover:bg-brand-ochre transition flex items-center justify-center gap-2 shadow-sm">
-              <span>Enroll & Pay ₹999</span>
-              <svg class="w-3.5 h-3.5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-            <button onclick="openDemoModal('Basic Plan')" class="ios-btn w-full py-2 rounded-lg text-[11px] font-semibold text-brand-muted hover:text-brand-ink hover:bg-brand-subtle transition">
-              or Book 3-Day Free Demo
-            </button>
-          </div>
-        </div>
-
-        <!-- Standard (Highlighted) -->
-        <div class="ios-card p-8 rounded-2xl bg-brand-ink text-white border-2 border-brand-ochre flex flex-col justify-between shadow-darkCard relative">
-          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-brand-ochre text-white text-[9px] font-bold uppercase tracking-widest">
-            Most Popular • Live 1:8 Cohort
-          </span>
-
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Complete System</span>
-            <h3 class="text-lg font-bold text-white mt-2">Standard Plan</h3>
-            <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-3xl font-display font-bold text-white">₹1,499</span>
-              <span class="text-xs text-brand-faint">/ month</span>
-            </div>
-            <p class="text-[11px] text-brand-gold mt-0.5">Approx. ₹50 per day</p>
-
-            <ul class="mt-6 space-y-2.5 text-xs text-brand-faint">
-              <li class="flex items-center gap-2 text-white">✓ Everything in Basic Tier</li>
-              <li class="flex items-center gap-2 text-white">✓ Full Vedic Maths Sutras (1–3)</li>
-              <li class="flex items-center gap-2 text-white">✓ Micro-Batch: Max 8 Students</li>
-              <li class="flex items-center gap-2 text-white">✓ Physical Activity Workbook Sent Home</li>
-              <li class="flex items-center gap-2 text-white">✓ Weekly Parent Progress Reports</li>
-            </ul>
-          </div>
-
-          <div class="mt-8 space-y-2">
-            <button onclick="openPaymentModal('Standard Plan', '₹1,499')" class="ios-btn shimmer-btn w-full py-3 rounded-lg text-xs font-bold bg-brand-ochre text-white hover:bg-brand-ochreHover shadow-ochre transition flex items-center justify-center gap-2">
-              <span>Enroll & Pay ₹1,499</span>
-              <svg class="w-3.5 h-3.5 text-white" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-            <button onclick="openDemoModal('Standard Plan')" class="ios-btn w-full py-2 rounded-lg text-[11px] font-semibold text-brand-faint hover:text-white transition">
-              or Claim 3-Day Free Demo
-            </button>
-          </div>
-        </div>
-
-        <!-- Premium -->
-        <div class="ios-card p-8 rounded-2xl bg-brand-surface border border-brand-border flex flex-col justify-between hover:shadow-subtle transition">
-          <div>
-            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Leadership Tier</span>
-            <h3 class="text-lg font-bold text-brand-ink mt-2">Premium Immersion</h3>
-            <div class="mt-4 flex items-baseline gap-1">
-              <span class="text-3xl font-display font-bold text-brand-ink">₹2,499</span>
-              <span class="text-xs text-brand-muted">/ month</span>
-            </div>
-            <p class="text-[11px] text-brand-faint mt-0.5">Approx. ₹83 per day</p>
-
-            <ul class="mt-6 space-y-2.5 text-xs text-brand-muted">
-              <li class="flex items-center gap-2 text-brand-ink">✓ Everything in Standard Tier</li>
-              <li class="flex items-center gap-2 text-brand-ink">✓ Weekend Leadership Bootcamps</li>
-              <li class="flex items-center gap-2 text-brand-ink">✓ 1-on-1 Master Trainer Mentorship</li>
-              <li class="flex items-center gap-2 text-brand-ink">✓ Shloka Chanting & Public Speech Drills</li>
-              <li class="flex items-center gap-2 text-brand-ink">✓ Annual Certification & Medals</li>
-            </ul>
-          </div>
-          <div class="mt-8 space-y-2">
-            <button onclick="openPaymentModal('Premium Plan', '₹2,499')" class="ios-btn w-full py-2.5 rounded-lg text-xs font-bold text-white bg-brand-ink hover:bg-brand-ochre transition flex items-center justify-center gap-2 shadow-sm">
-              <span>Enroll & Pay ₹2,499</span>
-              <svg class="w-3.5 h-3.5 text-brand-gold" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
-            </button>
-            <button onclick="openDemoModal('Premium Plan')" class="ios-btn w-full py-2 rounded-lg text-[11px] font-semibold text-brand-muted hover:text-brand-ink hover:bg-brand-subtle transition">
-              or Book 3-Day Free Demo
-            </button>
-          </div>
-        </div>
-
-      </div>
-
-      <!-- Payment Gateways & Trust Badges Strip -->
-      <div class="mt-14 max-w-4xl mx-auto p-5 rounded-2xl bg-brand-surface border border-brand-border flex flex-wrap items-center justify-between gap-4 text-xs text-brand-muted">
-        <div class="flex items-center gap-3">
-          <span class="font-bold text-brand-ink text-[11px] uppercase tracking-wider">Accepted Payment Gateways:</span>
-          <div class="flex items-center gap-2 flex-wrap text-[11px]">
-            <span class="px-2 py-0.5 rounded bg-brand-subtle font-semibold text-brand-ink border border-brand-border">⚡ UPI (GPay / PhonePe / Paytm / BHIM)</span>
-            <span class="px-2 py-0.5 rounded bg-brand-subtle font-semibold text-brand-ink border border-brand-border">💳 Cards (Visa, Mastercard, RuPay)</span>
-            <span class="px-2 py-0.5 rounded bg-brand-subtle font-semibold text-brand-ink border border-brand-border">🏦 Netbanking (All Banks)</span>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 text-[10px] text-emerald-700 font-bold">
-          <span>🔒 256-Bit SSL Encrypted</span>
-          <span>•</span>
-          <span>Instant WhatsApp Receipt</span>
-        </div>
-      </div>
-
-    </div>
-  </section>
-
-  <!-- PARENT APP & TRACKING DASHBOARD PREVIEW -->
-  <section id="app" class="py-24 bg-brand-surface border-b border-brand-border overflow-hidden">
+<section id="app" class="py-24 bg-brand-surface border-b border-brand-border overflow-hidden">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
@@ -1206,114 +1035,303 @@
     </div>
   </section>
 
-  <!-- FRANCHISE & TEACHER CERTIFICATION (Minimal Financial Modeler) -->
-  <section id="franchise" class="py-24 bg-brand-cream border-b border-brand-border">
+  <!-- HOW THE FREE 3-DAY DEMO WORKS (Crisp 3-Step Parent Workflow) -->
+  <section id="workflow" class="py-20 sm:py-24 bg-brand-cream border-b border-brand-border reveal-on-scroll">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       
-      <div class="max-w-3xl mb-16">
-        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-ochre">Scalable Movement</span>
-        <h2 class="mt-2 text-3xl sm:text-4xl font-light text-brand-ink tracking-tight">
-          Teacher Certification & Franchise Centers
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-brand-ochre border border-amber-300 text-[11px] font-bold uppercase tracking-wider">
+          <span>🎯</span> <span>Zero-Risk Parent Journey</span>
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-4xl font-bold text-brand-ink font-display tracking-tight">
+          How Your Free 3-Day Live Demo Works
         </h2>
-        <p class="text-xs sm:text-sm text-brand-muted mt-2">
-          A sustainable, high-margin hybrid model pairing centralized curriculum standards with local franchise delivery.
+        <p class="mt-2 text-xs sm:text-sm text-brand-muted leading-relaxed">
+          Experience our live Gurukul micro-batch (1:8 mentor ratio) before making any tuition commitment. Zero payment details required.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
+      <!-- 3-Step Visual Workflow Cards -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 relative">
         
-        <!-- Left: 3 Certification Levels -->
-        <div class="lg:col-span-6 space-y-4">
-          <h3 class="text-base font-bold text-brand-ink uppercase tracking-wider text-xs">
-            3-Tier Certified Teacher Progression
-          </h3>
-
-          <div class="p-5 rounded-xl bg-brand-cream border border-brand-border space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-brand-ink">Level 1: Foundation Teacher</span>
-              <span class="text-[10px] text-brand-muted font-mono">30-Day Onboarding</span>
+        <!-- Step 1 -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border border-brand-border shadow-xs hover:border-brand-ochre/40 transition space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-brand-ink text-brand-gold flex items-center justify-center font-display font-black text-lg shadow-sm">
+              01
             </div>
-            <p class="text-xs text-brand-muted">Vedic developmental philosophy, child psychology, scripted lesson mechanics.</p>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-ochre">Step 1 • 30 Seconds</span>
+            <h3 class="text-lg font-bold text-brand-ink">Reserve Your Slot</h3>
+            <p class="text-xs text-brand-muted leading-relaxed">
+              Select your child's age group (5–15) and choose a convenient evening batch slot. Instant confirmation via WhatsApp &amp; calendar invite.
+            </p>
           </div>
-
-          <div class="p-5 rounded-xl bg-brand-cream border-2 border-brand-ochre space-y-1 relative">
-            <span class="absolute top-3 right-3 text-[9px] font-bold uppercase px-2 py-0.5 rounded bg-brand-ochre text-white">Most Enrolled</span>
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-brand-ink">Level 2: Advanced Instructor</span>
-              <span class="text-[10px] text-brand-muted font-mono">Live Evaluation</span>
-            </div>
-            <p class="text-xs text-brand-muted">Tratak meditation guidance, Vedic Maths Sutras 1–3, parent communication mastery.</p>
-          </div>
-
-          <div class="p-5 rounded-xl bg-brand-cream border border-brand-border space-y-1">
-            <div class="flex items-center justify-between">
-              <span class="text-xs font-bold text-brand-ink">Level 3: Master Trainer</span>
-              <span class="text-[10px] text-brand-muted font-mono">Center Director</span>
-            </div>
-            <p class="text-xs text-brand-muted">Trainer of Trainers (ToT), center operational audits, advanced Upanishadic philosophy.</p>
+          <div class="p-3 rounded-xl bg-brand-cream border border-brand-border text-[11px] font-semibold text-brand-ink flex items-center gap-2">
+            <span class="text-brand-ochre">✓</span>
+            <span>No credit card or payment needed</span>
           </div>
         </div>
 
-        <!-- Right: Interactive Center Profitability Modeler -->
-        <div class="lg:col-span-6 p-6 sm:p-8 rounded-2xl bg-brand-ink text-white border border-brand-borderDark space-y-6 flex flex-col justify-between">
-          <div>
-            <div class="flex items-center justify-between pb-3 border-b border-brand-borderDark">
-              <span class="text-xs font-bold uppercase tracking-wider text-brand-gold">Center Profitability Model</span>
-              <span class="text-[10px] text-brand-faint">Interactive Projection</span>
+        <!-- Step 2 -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-brand-ochre shadow-xs transition space-y-4 flex flex-col justify-between relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-brand-ochre text-white text-[9px] font-bold uppercase tracking-widest">
+            Live Mentorship
+          </span>
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-brand-ochre text-white flex items-center justify-center font-display font-black text-lg shadow-sm">
+              02
             </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-ochre">Step 2 • 3 Days</span>
+            <h3 class="text-lg font-bold text-brand-ink">Attend 3 Live 60-Min Classes</h3>
+            <p class="text-xs text-brand-muted leading-relaxed">
+              Your child joins a live micro-cohort of max 8 students. Master Mentors guide them through Tratak candle focus, rapid mental Vedic math tricks, and daily sanskar stories.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-[11px] font-semibold text-emerald-900 flex items-center gap-2">
+            <span class="text-emerald-600 font-bold">✓</span>
+            <span>Watch focus and enthusiasm spark in 72 hours</span>
+          </div>
+        </div>
 
-            <div class="space-y-4 mt-4">
-              <!-- Slider 1 -->
-              <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-brand-faint">Enrolled Students:</span>
-                  <span class="font-bold text-white" id="valStudents">100 Students</span>
-                </div>
-                <input type="range" id="inputStudents" min="20" max="300" step="10" value="100" oninput="updateROI()" class="w-full accent-brand-ochre cursor-pointer">
-              </div>
+        <!-- Step 3 -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border border-brand-border shadow-xs hover:border-brand-ochre/40 transition space-y-4 flex flex-col justify-between">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-brand-ink text-brand-gold flex items-center justify-center font-display font-black text-lg shadow-sm">
+              03
+            </div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-brand-ochre">Step 3 • Milestone</span>
+            <h3 class="text-lg font-bold text-brand-ink">Receive Child Focus Report</h3>
+            <p class="text-xs text-brand-muted leading-relaxed">
+              Dr. Ujwal Vyas and the academic council prepare an objective diagnostic report evaluating your child's visual concentration span, memory recall patterns, and mental math speed.
+            </p>
+          </div>
+          <div class="p-3 rounded-xl bg-brand-cream border border-brand-border text-[11px] font-semibold text-brand-ink flex items-center gap-2">
+            <span class="text-brand-ochre">✓</span>
+            <span>Personalized 1-on-1 counselor guidance</span>
+          </div>
+        </div>
 
-              <!-- Slider 2 -->
-              <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-brand-faint">Monthly Fee:</span>
-                  <span class="font-bold text-white" id="valFee">₹1,000 / mo</span>
-                </div>
-                <input type="range" id="inputFee" min="800" max="2500" step="100" value="1000" oninput="updateROI()" class="w-full accent-brand-ochre cursor-pointer">
-              </div>
+      </div>
 
-              <!-- Slider 3: Editable Operating Costs -->
-              <div>
-                <div class="flex justify-between text-xs mb-1">
-                  <span class="text-brand-faint">Monthly Operating Costs (Rent, Faculty & Ops):</span>
-                  <span class="font-bold text-white" id="valCosts">₹50,000 / mo</span>
-                </div>
-                <input type="range" id="inputCosts" min="20000" max="150000" step="5000" value="50000" oninput="updateROI()" class="w-full accent-brand-ochre cursor-pointer">
-              </div>
+      <!-- Action Button in Workflow -->
+      <div class="mt-12 text-center">
+        <button onclick="openDemoModal()" class="shimmer-btn px-8 py-4 rounded-2xl font-bold text-sm tracking-wider uppercase text-white bg-brand-ink hover:bg-brand-ochre transition duration-200 shadow-lg inline-flex items-center gap-2 cursor-pointer">
+          <span>Book Free 3-Day Demo Class Now</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+        <p class="mt-3 text-xs text-brand-muted font-medium">Over 2,400+ parents completed the 3-day demo this month • 100% Free</p>
+      </div>
 
-              <!-- Output Box -->
-              <div class="p-4 rounded-xl bg-brand-slate border border-brand-borderDark space-y-2 text-xs">
-                <div class="flex justify-between text-brand-faint">
-                  <span>Monthly Gross Revenue:</span>
-                  <span class="font-bold text-white" id="outGross">₹1,00,000</span>
-                </div>
-                <div class="flex justify-between text-brand-faint">
-                  <span>Operating Costs (Rent + Staff):</span>
-                  <span id="outCosts">₹60,000</span>
-                </div>
-                <div class="pt-2 border-t border-brand-borderDark flex justify-between text-sm font-bold">
-                  <span class="text-brand-gold">Estimated Net Profit / Month:</span>
-                  <span class="text-emerald-400 font-display" id="outProfit">₹50,000 / mo</span>
-                </div>
-              </div>
-              <p class="text-[10px] text-brand-faint leading-tight italic">
-                * Illustrative financial projection only. Actual center enrollment, local real estate rent, and operational costs vary. No guaranteed earnings are implied.
-              </p>
+    </div>
+  </section>
+
+  <!-- TUITION PLANS (Clear, Frictionless Pricing) -->
+  <section id="plans" class="py-24 bg-brand-surface border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-16">
+        <span class="text-[11px] font-bold uppercase tracking-widest text-brand-ochre">Investment in Character</span>
+        <h2 class="mt-2 text-3xl font-light text-brand-ink tracking-tight font-display">
+          Simple, Transparent Tuition
+        </h2>
+        <p class="text-xs text-brand-muted mt-2">
+          Less than ₹50 a day to establish unbroken focus and emotional resilience. We recommend starting with the Free 3-Day Demo first.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 max-w-5xl mx-auto items-stretch">
+        
+        <!-- Basic -->
+        <div class="ios-card p-8 rounded-2xl bg-brand-cream border border-brand-border flex flex-col justify-between hover:shadow-subtle transition">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Foundation Tier</span>
+            <h3 class="text-lg font-bold text-brand-ink mt-2">Basic Plan</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-3xl font-display font-bold text-brand-ink">₹999</span>
+              <span class="text-xs text-brand-muted">/ month</span>
+            </div>
+            <p class="text-[11px] text-brand-faint mt-0.5">Approx. ₹33 per day</p>
+
+            <ul class="mt-6 space-y-2.5 text-xs text-brand-muted">
+              <li class="flex items-center gap-2 text-brand-ink">✓ Daily 1-Hour Live Gurukul Session</li>
+              <li class="flex items-center gap-2 text-brand-ink">✓ Guided Surya Namaskar &amp; Breath</li>
+              <li class="flex items-center gap-2 text-brand-ink">✓ Tratak Concentration Drills</li>
+              <li class="flex items-center gap-2 text-brand-ink">✓ Student Daily App Access</li>
+              <li class="flex items-center gap-2 text-brand-faint">✕ Physical Premium Workbook Kit</li>
+            </ul>
+          </div>
+          <div class="mt-8 space-y-3">
+            <button onclick="openDemoModal('Basic Plan')" class="ios-btn w-full py-3 rounded-lg text-xs font-bold text-white bg-brand-ink hover:bg-brand-ochre transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+              <span>Book 3-Day Free Demo First</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <div class="text-center">
+              <button onclick="openPaymentModal('Basic Plan', '₹999')" class="text-[11px] font-semibold text-brand-muted hover:text-brand-ink underline cursor-pointer">
+                or Enroll &amp; Pay ₹999 Directly &rarr;
+              </button>
             </div>
           </div>
+        </div>
 
-          <button onclick="openDemoModal('Franchise Deck Inquiry')" class="w-full py-3 rounded-lg text-xs font-bold tracking-wider uppercase text-brand-ink bg-brand-surface hover:bg-brand-ochre hover:text-white transition">
-            Request Franchise Unit Economics Deck
-          </button>
+        <!-- Standard (Highlighted) -->
+        <div class="ios-card p-8 rounded-2xl bg-brand-ink text-white border-2 border-brand-ochre flex flex-col justify-between shadow-darkCard relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-brand-ochre text-white text-[9px] font-bold uppercase tracking-widest">
+            Most Popular • Live 1:8 Cohort
+          </span>
+
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-gold">Complete System</span>
+            <h3 class="text-lg font-bold text-white mt-2">Standard Plan</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-3xl font-display font-bold text-white">₹1,499</span>
+              <span class="text-xs text-brand-faint">/ month</span>
+            </div>
+            <p class="text-[11px] text-brand-gold mt-0.5">Approx. ₹50 per day</p>
+
+            <ul class="mt-6 space-y-2.5 text-xs text-brand-faint">
+              <li class="flex items-center gap-2 text-white">✓ Everything in Basic Tier</li>
+              <li class="flex items-center gap-2 text-white">✓ Full Vedic Maths Sutras (1–3)</li>
+              <li class="flex items-center gap-2 text-white">✓ Micro-Batch: Max 8 Students</li>
+              <li class="flex items-center gap-2 text-white">✓ Physical Activity Workbook Sent Home</li>
+              <li class="flex items-center gap-2 text-white">✓ Weekly Parent Progress Reports</li>
+            </ul>
+          </div>
+
+          <div class="mt-8 space-y-3">
+            <button onclick="openDemoModal('Standard Plan')" class="ios-btn shimmer-btn w-full py-3.5 rounded-lg text-xs font-bold bg-brand-ochre text-white hover:bg-brand-ochreHover shadow-ochre transition flex items-center justify-center gap-2 cursor-pointer">
+              <span>Claim Free 3-Day Demo First</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <div class="text-center">
+              <button onclick="openPaymentModal('Standard Plan', '₹1,499')" class="text-[11px] font-semibold text-brand-faint hover:text-white underline cursor-pointer">
+                or Enroll &amp; Pay ₹1,499 Directly &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Premium -->
+        <div class="ios-card p-8 rounded-2xl bg-brand-cream border border-brand-border flex flex-col justify-between hover:shadow-subtle transition">
+          <div>
+            <span class="text-[10px] font-bold uppercase tracking-wider text-brand-muted">Leadership Tier</span>
+            <h3 class="text-lg font-bold text-brand-ink mt-2">Premium Immersion</h3>
+            <div class="mt-4 flex items-baseline gap-1">
+              <span class="text-3xl font-display font-bold text-brand-ink">₹2,499</span>
+              <span class="text-xs text-brand-muted">/ month</span>
+            </div>
+            <p class="text-[11px] text-brand-faint mt-0.5">Approx. ₹83 per day</p>
+
+            <ul class="mt-6 space-y-2.5 text-xs text-brand-muted">
+              <li class="flex items-center gap-2 text-brand-ink">✓ Everything in Standard Tier</li>
+              <li class="flex items-center gap-2 text-brand-ink">✓ Weekend Leadership Bootcamps</li>
+              <li class="flex items-center gap-2 text-brand-ink">✓ 1-on-1 Master Trainer Mentorship</li>
+              <li class="flex items-center gap-2 text-brand-ink">✓ Shloka Chanting &amp; Public Speech Drills</li>
+              <li class="flex items-center gap-2 text-brand-ink">✓ Annual Certification &amp; Medals</li>
+            </ul>
+          </div>
+          <div class="mt-8 space-y-3">
+            <button onclick="openDemoModal('Premium Plan')" class="ios-btn w-full py-3 rounded-lg text-xs font-bold text-white bg-brand-ink hover:bg-brand-ochre transition flex items-center justify-center gap-2 shadow-sm cursor-pointer">
+              <span>Book 3-Day Free Demo First</span>
+              <span aria-hidden="true">&rarr;</span>
+            </button>
+            <div class="text-center">
+              <button onclick="openPaymentModal('Premium Plan', '₹2,499')" class="text-[11px] font-semibold text-brand-muted hover:text-brand-ink underline cursor-pointer">
+                or Enroll &amp; Pay ₹2,499 Directly &rarr;
+              </button>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Payment Gateways & Trust Badges Strip -->
+      <div class="mt-14 max-w-4xl mx-auto p-5 rounded-2xl bg-white border border-brand-border flex flex-wrap items-center justify-between gap-4 text-xs text-brand-muted shadow-2xs">
+        <div class="flex items-center gap-3">
+          <span class="font-bold text-brand-ink text-[11px] uppercase tracking-wider">Accepted Payment Modes:</span>
+          <div class="flex items-center gap-2 flex-wrap text-[11px]">
+            <span class="px-2 py-0.5 rounded bg-brand-subtle font-semibold text-brand-ink border border-brand-border">⚡ UPI (GPay / PhonePe / Paytm / BHIM)</span>
+            <span class="px-2 py-0.5 rounded bg-brand-subtle font-semibold text-brand-ink border border-brand-border">💳 Cards (Visa, Mastercard, RuPay)</span>
+            <span class="px-2 py-0.5 rounded bg-brand-subtle font-semibold text-brand-ink border border-brand-border">🏦 Netbanking (All Banks)</span>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 text-[10px] text-emerald-700 font-bold">
+          <span>🔒 256-Bit SSL Encrypted</span>
+          <span>•</span>
+          <span>100% Money-Back Guarantee (7 Days)</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- INSTITUTIONAL NETWORK & EXPANSION (Franchise & Teachers) -->
+  <section id="franchise" class="py-20 sm:py-24 bg-brand-cream border-b border-brand-border">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-brand-subtle text-brand-ink border border-brand-border text-[11px] font-bold uppercase tracking-wider">
+          <span>🏛️</span> <span>Institutional Expansion</span>
+        </span>
+        <h2 class="mt-3 text-2xl sm:text-4xl font-bold text-brand-ink font-display tracking-tight">
+          Partner with India's Premier Gurukul Movement
+        </h2>
+        <p class="mt-2 text-xs sm:text-sm text-brand-muted leading-relaxed">
+          Bringing scientifically-proven ancient focus rituals to schools, learning centers, and certified home educators across 50+ Indian cities.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto items-stretch">
+        
+        <!-- Franchise Center Card -->
+        <div class="p-8 rounded-3xl bg-white border border-brand-border shadow-xs hover:border-brand-ochre/50 transition flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-ochre flex items-center justify-center text-xl font-bold border border-amber-200">
+              🏢
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-ochre">Center Ownership</span>
+              <h3 class="text-xl font-bold text-brand-ink mt-1">Start a VedIQ Gurukul Center</h3>
+            </div>
+            <p class="text-xs text-brand-muted leading-relaxed">
+              Launch an authorized physical or hybrid Gurukul center in your city. Full turnkey center setup, 365-day scripted curriculum kits, admissions marketing support, and centralized LMS.
+            </p>
+            <ul class="space-y-2 text-xs text-brand-ink pt-1 font-medium">
+              <li class="flex items-center gap-2">✓ Standardized word-for-word teacher pedagogy</li>
+              <li class="flex items-center gap-2">✓ High-margin local education unit economics</li>
+              <li class="flex items-center gap-2">✓ Complete parental software and app portal</li>
+            </ul>
+          </div>
+          <div>
+            <a href="franchise.html" class="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-brand-ink hover:bg-brand-ochre text-white font-bold text-xs uppercase tracking-wider transition shadow-sm">
+              <span>Explore Franchise Model &amp; Economics &rarr;</span>
+            </a>
+          </div>
+        </div>
+
+        <!-- Teacher Certification Card -->
+        <div class="p-8 rounded-3xl bg-white border border-brand-border shadow-xs hover:border-brand-ochre/50 transition flex flex-col justify-between space-y-6">
+          <div class="space-y-4">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl font-bold border border-emerald-200">
+              🎓
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">Educator Career</span>
+              <h3 class="text-xl font-bold text-brand-ink mt-1">Become a Certified Gurukul Mentor</h3>
+            </div>
+            <p class="text-xs text-brand-muted leading-relaxed">
+              Rigorous 30-day certification program training passionate teachers and women educators in Tratak focus science, Vedic math sutras 1–16, child psychology, and ethical sanskar.
+            </p>
+            <ul class="space-y-2 text-xs text-brand-ink pt-1 font-medium">
+              <li class="flex items-center gap-2">✓ Official VedIQ Academy Teacher Credential</li>
+              <li class="flex items-center gap-2">✓ Flexible morning or evening online batches</li>
+              <li class="flex items-center gap-2">✓ Direct mentorship from Dr. Ujwal Vyas</li>
+            </ul>
+          </div>
+          <div>
+            <a href="become-a-teacher.html" class="inline-flex items-center justify-center gap-2 w-full py-3.5 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-xs uppercase tracking-wider transition shadow-sm">
+              <span>Apply for Teacher Certification &rarr;</span>
+            </a>
+          </div>
         </div>
 
       </div>
@@ -1321,8 +1339,7 @@
     </div>
   </section>
 
-  <!-- MINIMALIST FAQ ACCORDION -->
-  <section class="py-24 bg-brand-surface border-b border-brand-border">
+<section class="py-24 bg-brand-surface border-b border-brand-border">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
       
       <div class="text-center mb-16">
@@ -1369,146 +1386,92 @@
     </div>
   </section>
 
-  <!-- ========================================================================= -->
-  <!-- CONTACT US & 24/7 GURUKUL AI CHATBOT + ESCALATION DESK -->
-  <!-- ========================================================================= -->
+  <!-- 24/7 GURUKUL ASSISTANCE & MENTOR HELP DESK -->
   <section id="contact" class="py-20 bg-gradient-to-b from-brand-surface to-brand-cream border-t border-brand-border scroll-mt-20 relative">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
       
       <!-- Section Header -->
       <div class="text-center max-w-2xl mx-auto space-y-3">
         <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-100 text-brand-ochre border border-amber-300 text-[11px] font-bold uppercase tracking-wider">
-          <span>🤖</span> <span>24/7 Gurukul AI Support &amp; Escalation</span>
+          <span>🤝</span> <span>Admissions &amp; Academic Assistance</span>
         </span>
         <h2 class="text-2xl sm:text-4xl font-bold text-brand-ink font-display">
-          Need Help? Chat with Gurukul AI or Escalate to Mentors
+          Need Guidance? Connect with Our Mentors &amp; AI
         </h2>
         <p class="text-xs sm:text-sm text-brand-muted leading-relaxed">
-          Ask our AI Assistant anything about class routines, Tratak, fees, or parent portal issues. If our AI cannot resolve your problem, your ticket will be <strong class="text-brand-ink font-bold">immediately escalated to Dr. Ujwal Vyas &amp; our Leadership Council</strong>.
+          Have questions about your child's age group, batch timings, Tratak practice, or enrollment? Choose your preferred assistance channel below:
         </p>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto items-stretch">
         
-        <!-- Left: Official Contact & Guaranteed Escalation Cards (5 cols) -->
-        <div class="lg:col-span-5 space-y-4">
-          
-          <!-- Official Email Desk Card -->
-          <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-sm space-y-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-amber-50 text-brand-ochre flex items-center justify-center text-lg shrink-0 border border-amber-200">
-                ✉️
-              </div>
-              <div>
-                <h4 class="text-xs font-bold text-brand-ink uppercase tracking-wider">Official Email Help Desk</h4>
-                <p class="text-[11px] text-brand-muted">Direct executive inbox for all queries</p>
-              </div>
+        <!-- Card 1: 24/7 AI Concierge -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border border-brand-border shadow-xs hover:border-brand-ochre/50 transition flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-amber-50 text-brand-ochre flex items-center justify-center text-xl border border-amber-200">
+              🤖
             </div>
-            <p class="text-xs text-brand-ink pt-1 font-semibold">
-              <a href="mailto:myvediqacademy@gmail.com" class="text-brand-ochre hover:underline break-all">myvediqacademy@gmail.com</a>
-            </p>
-            <p class="text-[11px] text-brand-muted leading-relaxed">
-              Avg. response time: Under 2 hours. Escalated issues receive priority phone/WhatsApp callbacks.
-            </p>
-          </div>
-
-          <!-- Direct WhatsApp Master Concierge Card -->
-          <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-sm space-y-2">
-            <div class="flex items-center gap-2.5">
-              <div class="w-10 h-10 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-lg shrink-0 border border-emerald-200">
-                💬
-              </div>
-              <div>
-                <h4 class="text-xs font-bold text-brand-ink uppercase tracking-wider">WhatsApp Admissions Desk</h4>
-                <p class="text-[11px] text-emerald-700 font-bold">1-on-1 Mentor Guidance</p>
-              </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-brand-ochre">Instant 24/7 Answers</span>
+              <h3 class="text-lg font-bold text-brand-ink mt-0.5">Gurukul AI Concierge</h3>
             </div>
             <p class="text-xs text-brand-muted leading-relaxed">
-              Message our admissions desk for personalized cohort placement, GST invoice, or fee details.
+              Instant answers regarding curriculum syllabus, batch schedules, Tratak science, fees, and parent portal login access.
             </p>
-            <a href="https://wa.me/919766772819?text=Namaste!%20I%20have%20an%20inquiry%20regarding%20VedIQ%20Academy." target="_blank" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs transition shadow-xs mt-1">
+          </div>
+          <div>
+            <button type="button" onclick="window.toggleVediqAiChat ? window.toggleVediqAiChat(true) : alert('Opening AI Concierge...');" class="w-full py-3 rounded-xl bg-brand-ink hover:bg-brand-ochre text-white font-bold text-xs uppercase tracking-wider transition shadow-xs flex items-center justify-center gap-2 cursor-pointer">
+              <span>Ask Gurukul AI &rarr;</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Card 2: WhatsApp Admissions Desk -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border-2 border-emerald-500/40 shadow-xs hover:border-emerald-500 transition flex flex-col justify-between space-y-5 relative">
+          <span class="absolute -top-3 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-emerald-600 text-white text-[9px] font-bold uppercase tracking-widest">
+            Fastest Reply
+          </span>
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-emerald-50 text-emerald-600 flex items-center justify-center text-xl border border-emerald-200">
+              💬
+            </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700">1-on-1 Human Mentor</span>
+              <h3 class="text-lg font-bold text-brand-ink mt-0.5">WhatsApp Admissions Desk</h3>
+            </div>
+            <p class="text-xs text-brand-muted leading-relaxed">
+              Chat directly with our admissions mentors for personalized batch placement, parent queries, or fee invoices.
+            </p>
+          </div>
+          <div>
+            <a href="https://wa.me/918390332500?text=Namaste!%20I%20have%20an%20inquiry%20regarding%20VedIQ%20Academy." target="_blank" class="w-full py-3 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs uppercase tracking-wider transition shadow-xs flex items-center justify-center gap-2">
               <span>Open WhatsApp Chat &rarr;</span>
             </a>
           </div>
-
-          <!-- Gurukul Escalation Promise Banner -->
-          <div class="p-5 rounded-2xl bg-gradient-to-br from-amber-50 to-orange-50 border border-amber-200 shadow-sm space-y-2 text-xs">
-            <div class="flex items-center gap-2">
-              <span class="text-base">🛡️</span>
-              <span class="font-bold text-brand-ink uppercase tracking-wider text-[11px]">Guaranteed Escalation SLA</span>
-            </div>
-            <p class="text-[11px] text-amber-950/80 leading-relaxed">
-              Any unsolved query, billing question, or academic doubt can be escalated in 1-click. Our Master Mentors Dr. Ujwal Vyas, Mr. Atish Gulhane &amp; Mr. Swagatam Shukla personally review all escalated tickets.
-            </p>
-          </div>
-
         </div>
 
-        <!-- Right: Interactive Gurukul AI Chatbot & Smart Escalation Engine (7 cols) -->
-        <div class="lg:col-span-7 bg-white rounded-3xl border border-brand-border shadow-xl overflow-hidden flex flex-col h-[540px]">
-          
-          <!-- Chatbot Header -->
-          <div class="px-4 sm:px-5 py-3.5 bg-brand-ink text-white flex items-center justify-between border-b border-brand-borderDark shrink-0">
-            <div class="flex items-center gap-3">
-              <div class="w-9 h-9 rounded-xl bg-brand-ochre text-white flex items-center justify-center text-lg font-bold shadow-xs shrink-0">
-                🪔
-              </div>
-              <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                  <h3 class="text-xs font-bold text-white uppercase tracking-wider truncate">VedIQ Gurukul AI Concierge</h3>
-                  <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse shrink-0" title="Live Online"></span>
-                </div>
-                <p class="text-[10px] text-brand-gold truncate">Instant Vedic &amp; Admission Resolution</p>
-              </div>
+        <!-- Card 3: Official Email Desk -->
+        <div class="p-6 sm:p-8 rounded-3xl bg-white border border-brand-border shadow-xs hover:border-brand-ochre/50 transition flex flex-col justify-between space-y-5">
+          <div class="space-y-3">
+            <div class="w-12 h-12 rounded-2xl bg-slate-50 text-slate-700 flex items-center justify-center text-xl border border-slate-200">
+              ✉️
             </div>
-            <button type="button" onclick="triggerImmediateEscalation()" class="px-3 py-1.5 rounded-lg bg-rose-600/90 hover:bg-rose-600 text-white text-[11px] font-bold transition flex items-center gap-1.5 shadow-xs shrink-0 cursor-pointer" title="Directly escalate to Support Desk">
-              <span>🚨 Escalate to Support Desk</span>
-            </button>
-          </div>
-
-          <!-- Quick Suggestion Topic Pills (Zero Horizontal Scrollbar & Smooth Swipe) -->
-          <div class="px-3.5 py-2.5 bg-brand-cream/60 border-b border-brand-border flex items-center gap-2 overflow-x-auto text-xs shrink-0 no-scrollbar select-none">
-            <span class="text-[10px] font-bold text-brand-muted uppercase tracking-wider shrink-0 whitespace-nowrap">Quick Topics:</span>
-            <button type="button" onclick="askAiQuestion('What is the 60-minute daily Gurukul routine?')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-ochre hover:text-white border border-brand-border text-[11px] font-semibold text-brand-ink transition shrink-0 whitespace-nowrap shadow-2xs cursor-pointer">
-              ⏰ 60-Min Routine
-            </button>
-            <button type="button" onclick="askAiQuestion('How does Tratak reduce phone & screen addiction?')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-ochre hover:text-white border border-brand-border text-[11px] font-semibold text-brand-ink transition shrink-0 whitespace-nowrap shadow-2xs cursor-pointer">
-              🎯 Tratak for Focus
-            </button>
-            <button type="button" onclick="askAiQuestion('What is the tuition fee and refund policy?')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-ochre hover:text-white border border-brand-border text-[11px] font-semibold text-brand-ink transition shrink-0 whitespace-nowrap shadow-2xs cursor-pointer">
-              💳 Fees &amp; Refund
-            </button>
-            <button type="button" onclick="askAiQuestion('How do I log into the Parent Portal?')" class="px-3 py-1.5 rounded-lg bg-white hover:bg-brand-ochre hover:text-white border border-brand-border text-[11px] font-semibold text-brand-ink transition shrink-0 whitespace-nowrap shadow-2xs cursor-pointer">
-              👨‍👩‍👧 Parent Portal
-            </button>
-            <button type="button" onclick="triggerImmediateEscalation()" class="px-3 py-1.5 rounded-lg bg-rose-50 hover:bg-rose-100 border border-rose-200 text-[11px] font-bold text-rose-700 transition shrink-0 whitespace-nowrap shadow-2xs cursor-pointer">
-              🚨 Escalate to Support Desk
-            </button>
-          </div>
-
-          <!-- Chat Conversation Scroll Area (Zero Jitter, Smooth Internal Scroll) -->
-          <div id="aiChatLog" class="flex-1 p-4 sm:p-5 overflow-y-auto space-y-3.5 bg-gradient-to-b from-white to-brand-cream/20 text-xs">
-            <!-- Welcome message -->
-            <div class="flex items-start gap-2.5 ai-chat-bubble">
-              <div class="w-7 h-7 rounded-lg bg-brand-ochre text-white flex items-center justify-center text-xs shrink-0 font-bold">
-                🪔
-              </div>
-              <div class="max-w-[88%] p-3.5 rounded-2xl rounded-tl-xs bg-brand-cream border border-brand-border text-brand-ink text-xs space-y-1.5 leading-relaxed shadow-2xs break-words">
-                <p class="font-bold text-brand-ochre text-[11px]">Namaste! Welcome to VedIQ Academy Support.</p>
-                <p>I am your 24/7 Gurukul AI Concierge. You can ask me anything about our 3-Day Demo, 60-Minute routine, Tratak focus science, Vedic Math, tuition fees, or the Parent Portal.</p>
-              </div>
+            <div>
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-600">Official Correspondence</span>
+              <h3 class="text-lg font-bold text-brand-ink mt-0.5">Official Email Support</h3>
             </div>
+            <p class="text-xs text-brand-muted leading-relaxed">
+              For formal escalations, institutional partnerships, or official tuition receipts directly reviewed by our founders.
+            </p>
+            <p class="text-xs font-bold text-brand-ink pt-1">
+              <a href="mailto:myvediqacademy@gmail.com" class="text-brand-ochre hover:underline break-all">myvediqacademy@gmail.com</a>
+            </p>
           </div>
-
-          <!-- Chat Input Area (Fixed Visibility & Clean Touch Alignment) -->
-          <form onsubmit="handleAiChatSubmit(event); return false;" autocomplete="off" class="p-3 sm:p-3.5 bg-white border-t border-brand-border flex items-center gap-2 shrink-0 relative z-10">
-            <input type="text" id="aiChatInput" name="vediq_ai_home_query_no_autofill" placeholder="Type your question or issue here..." autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" aria-autocomplete="none" data-lpignore="true" data-form-type="other" data-1p-ignore="true" data-gramm="false" data-gramm_editor="false" data-enable-grammarly="false" onkeydown="if(event.key === 'Enter') { event.preventDefault(); handleAiChatSubmit(event); }" class="flex-1 min-w-0 px-4 py-2.5 sm:py-3 rounded-xl border border-brand-border bg-brand-cream/40 focus:bg-white text-xs sm:text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre transition" />
-            <button type="submit" class="px-4 sm:px-5 py-2.5 sm:py-3 bg-brand-ochre hover:bg-brand-ochreHover text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-xs transition flex items-center gap-1.5 shrink-0 active:scale-95 cursor-pointer">
-              <span>Send</span>
-              <span aria-hidden="true">&rarr;</span>
-            </button>
-          </form>
-
+          <div>
+            <a href="mailto:myvediqacademy@gmail.com" class="w-full py-3 rounded-xl bg-brand-surface border border-brand-border hover:bg-brand-subtle text-brand-ink font-bold text-xs uppercase tracking-wider transition shadow-2xs flex items-center justify-center gap-2">
+              <span>Send Email &rarr;</span>
+            </a>
+          </div>
         </div>
 
       </div>
@@ -1516,8 +1479,7 @@
     </div>
   </section>
 
-  <!-- CLOSING FOUNDER STATEMENT -->
-  <section class="py-24 bg-brand-ink text-white text-center relative overflow-hidden">
+<section class="py-24 bg-brand-ink text-white text-center relative overflow-hidden">
     <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
       <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-brand-slate border border-brand-borderDark text-[10px] font-bold uppercase tracking-widest text-brand-gold mb-4">
         <span>Vision of Dr. Ujwal Vyas (Founder & Master Mentor)</span>
@@ -1540,8 +1502,7 @@
     </div>
   </section>
 
-  <!-- MINIMALIST FOOTER & LEADERSHIP DIRECTORY -->
-  <footer class="bg-brand-slate text-brand-faint text-xs py-14 border-t border-brand-borderDark">
+<footer class="bg-brand-slate text-brand-faint text-xs py-14 border-t border-brand-borderDark">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-10">
       
       <!-- Brand & Mission -->
@@ -1819,7 +1780,7 @@
   </div>
 
   <!-- INTELLIGENT FLOATING WHATSAPP BUTTON (Auto-shifts away from Chatbot Input) -->
-  <a id="floatingWhatsAppBtn" href="https://wa.me/918390332500?text=Namaste!%20I%20have%20a%20question%20about%20admissions%20at%20VedIQ%20Academy." target="_blank" class="hidden lg:flex fixed bottom-20 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white pl-3.5 pr-4 py-2.5 rounded-full shadow-2xl items-center gap-2.5 border border-emerald-400/50 text-xs font-bold tracking-wide cursor-pointer" title="Chat with VedIQ Admissions on WhatsApp">
+  <a id="floatingWhatsAppBtn" href="https://wa.me/918390332500?text=Namaste!%20I%20have%20a%20question%20about%20admissions%20at%20VedIQ%20Academy." target="_blank" class="hidden lg:flex fixed bottom-6 right-6 z-40 bg-emerald-600 hover:bg-emerald-700 text-white pl-3.5 pr-4 py-2.5 rounded-full shadow-2xl items-center gap-2.5 border border-emerald-400/50 text-xs font-bold tracking-wide cursor-pointer" title="Chat with VedIQ Admissions on WhatsApp">
     <span class="relative flex h-2.5 w-2.5">
       <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-300 opacity-75"></span>
       <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-white"></span>
@@ -2019,6 +1980,10 @@
     };
 
     function selectScript(day) {
+      const header = document.getElementById('scriptTitleHeader');
+      const body = document.getElementById('scriptBody');
+      if (!header || !body) return;
+
       document.querySelectorAll('.s-btn').forEach((b, i) => {
         b.className = "s-btn px-3 py-1.5 rounded-lg text-xs font-medium text-brand-muted hover:bg-brand-subtle";
       });
@@ -2026,7 +1991,7 @@
       if (activeBtn) activeBtn.className = "s-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-brand-ink text-white";
 
       const lines = scripts[day] || scripts[1];
-      document.getElementById('scriptTitleHeader').innerText = `DAY ${day} SCRIPT • GURUKUL ARCHIVE`;
+      header.innerText = `DAY ${day} SCRIPT • GURUKUL ARCHIVE`;
 
       let html = '';
       lines.forEach(l => {
