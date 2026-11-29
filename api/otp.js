@@ -254,7 +254,7 @@ async function sendEmailViaResend(toEmail, otpCode, apiKey, token = "") {
   const emailSubject = `VedIQ Academy • Your Login Code is ${otpCode}`;
   const emailHtml = getEmailHtml(otpCode, toEmail, token);
 
-  let sender = process.env.RESEND_FROM_EMAIL || "VedIQ Academy <support@vediqacademy.com>";
+  let sender = "VedIQ Academy <onboarding@resend.dev>";
   if (!sender.includes("<") && sender.includes("@")) {
     sender = `VedIQ Academy <${sender.trim()}>`;
   }
