@@ -518,7 +518,6 @@ const handler = async (req, res) => {
           cooldown: COOLDOWN_SECONDS,
           provider: recipient.includes("@") ? "Email" : "Mobile SMS",
           delivered: isDelivered,
-          fallbackCode: isDelivered ? undefined : code,
           deliveryNotice: deliveryNotice || undefined
         });
       }

@@ -1803,29 +1803,16 @@
           </button>
         </div>
 
-        <!-- Backup Code Display (Revealed on Demand) -->
-        <div id="otpBackupDisplayBox" class="p-3 bg-amber-50/90 border border-amber-300 rounded-2xl text-center space-y-1.5 hidden">
-          <div class="text-[11px] font-bold text-amber-900">🛡️ Direct Verification Code</div>
-          <div class="flex items-center justify-center gap-2">
-            <span id="otpBackupCodeVal" class="font-mono text-2xl font-black tracking-widest text-brand-ochre bg-white px-4 py-1 rounded-xl border border-amber-300 select-all"></span>
-            <button type="button" onclick="autoFillBackupOtp()" class="px-3 py-1.5 bg-brand-ochre hover:bg-brand-ochreHover text-white text-xs font-bold rounded-lg shadow-xs transition cursor-pointer">Use Code &rarr;</button>
-          </div>
-          <p class="text-[10px] text-amber-800">Use this if email is delayed by network spam filters.</p>
-        </div>
-
+        
         <!-- Help if Code is Delayed -->
         <div class="p-3 bg-emerald-50/80 border border-emerald-200 rounded-2xl text-left space-y-1">
           <div class="flex items-center justify-between">
             <span class="text-[11px] font-bold text-emerald-900 flex items-center gap-1">
               <span>💬</span> <span>Code taking time to arrive?</span>
             </span>
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="revealBackupOtp()" class="text-[11px] font-bold text-brand-ochre hover:underline cursor-pointer">Reveal Code</button>
-              <span>•</span>
-              <button type="button" onclick="dispatchOtpToWhatsApp()" class="text-[11px] font-bold text-emerald-800 hover:text-emerald-950 underline cursor-pointer">WhatsApp &rarr;</button>
-            </div>
+            <button type="button" onclick="dispatchOtpToWhatsApp()" class="text-[11px] font-bold text-emerald-800 hover:text-emerald-950 underline cursor-pointer">WhatsApp Support &rarr;</button>
           </div>
-          <p class="text-[10px] text-emerald-800/80">Check your spam folder or tap "Reveal Code" if email delivery is delayed.</p>
+          <p class="text-[10px] text-emerald-800/80">Please check your email inbox and Spam folder. Verification code expires in 2 minutes.</p>
         </div>
 
       </div>
@@ -3501,16 +3488,7 @@
       if (step1) { step1.classList.add('hidden'); step1.style.setProperty('display', 'none', 'important'); }
       if (step2) { step2.classList.remove('hidden'); step2.style.setProperty('display', 'block', 'important'); }
 
-      // Instantly reveal the Direct Verification Code box so parents are NEVER stuck waiting for external SMS/email delays!
-      if (window._serverFallbackCode) {
-        const backupBox = document.getElementById('otpBackupDisplayBox');
-        const backupVal = document.getElementById('otpBackupCodeVal');
-        if (backupVal) backupVal.innerText = window._serverFallbackCode;
-        if (backupBox) {
-          backupBox.classList.remove('hidden');
-          backupBox.style.setProperty('display', 'block', 'important');
-        }
-      }
+
 
       const heading = document.getElementById('otpModalHeading');
       const sub = document.getElementById('otpModalSubtext');
@@ -3734,24 +3712,7 @@
     }
 
     
-    window.revealBackupOtp = function() {
-      const box = document.getElementById('otpBackupDisplayBox');
-      const val = document.getElementById('otpBackupCodeVal');
-      const code = window._serverFallbackCode;
-      if (val && code) val.innerText = code;
-      if (box) box.classList.remove('hidden');
-    };
-
-    window.autoFillBackupOtp = function() {
-      const code = window._serverFallbackCode;
-      if (code && code.length === 6) {
-        for (let i = 1; i <= 6; i++) {
-          const b = document.getElementById('otp-' + i);
-          if (b) b.value = code[i - 1] || '';
-        }
-        verifyOtpAndProceed();
-      }
-    };
+    // Direct code on screen completely disabled; verification strictly requires code received via Email/SMS
 
     function setupOtpInputs() {
       for (let i = 1; i <= 6; i++) {
