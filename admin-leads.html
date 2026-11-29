@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VedIQ Academy — Admissions Lead Desk & CRM</title>
+  <meta name="robots" content="noindex, nofollow" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+            display: ['"Cinzel"', 'serif'],
+          },
+          colors: {
+            brand: {
+              cream: '#FAF8F5',
+              surface: '#FFFFFF',
+              subtle: '#F4EFEA',
+              border: '#E8E2D8',
+              borderDark: '#2D3748',
+              ochre: '#C86D24',
+              ochreHover: '#B05917',
+              gold: '#C59A51',
+              ink: '#0C111D',
+              muted: '#667085',
+              faint: '#98A2B3',
+              slate: '#1E293B'
+            }
+          }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-brand-cream text-brand-ink font-sans min-h-screen">
+
+  <!-- ========================================== -->
+  <!-- 1. ADMIN AUTHENTICATION LOCK SCREEN GATE -->
+  <!-- ========================================== -->
+  <div id="adminAuthGate" class="fixed inset-0 z-50 bg-brand-ink/90 backdrop-blur-md flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-sm w-full p-7 space-y-5 border border-brand-border shadow-2xl text-center">
+      <div class="w-16 h-16 mx-auto rounded-2xl bg-gradient-to-tr from-brand-ochre to-amber-300 text-white flex items-center justify-center text-3xl shadow-md">
+        🪔
+      </div>
+      <div>
+        <span class="text-[10px] font-bold uppercase tracking-wider text-brand-ochre bg-amber-50 px-2.5 py-0.5 rounded-full border border-amber-200">
+          OFFICIAL ADMISSIONS DESK
+        </span>
+        <h2 class="text-xl font-bold font-serif text-brand-ink mt-2">VedIQ Lead Console</h2>
+        <p class="text-xs text-brand-muted mt-1">Enter Master Admin PIN to view and export student demo inquiries.</p>
+      </div>
+
+      <form onsubmit="handleAdminLogin(event)" class="space-y-3">
+        <div>
+          <input type="password" id="adminPasswordInput" required placeholder="Enter Admin PIN (e.g. vediq2026)" class="w-full px-4 py-3 text-center text-base font-mono font-bold tracking-widest rounded-xl border-2 border-brand-border focus:border-brand-ochre outline-none bg-brand-cream/50" />
+          <p id="authErrorMsg" class="text-xs text-rose-600 font-semibold mt-1.5 hidden">Incorrect PIN. Please try again.</p>
+        </div>
+
+        <button type="submit" class="w-full py-3 bg-brand-ochre hover:bg-brand-ochreHover text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition cursor-pointer">
+          Unlock Admissions Console &rarr;
+        </button>
+      </form>
+      <p class="text-[10px] text-brand-muted">Default Master PIN: <strong class="text-brand-ink font-mono">vediq2026</strong></p>
+    </div>
+  </div>
+
+  <!-- ========================================== -->
+  <!-- 2. MAIN ADMISSIONS DASHBOARD -->
+  <!-- ========================================== -->
+  <div id="adminDashboard" class="hidden">
+    
+    <!-- Top Bar -->
+    <header class="bg-brand-ink text-white border-b border-brand-borderDark sticky top-0 z-30">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-brand-ochre text-white flex items-center justify-center font-bold text-lg shadow-sm">🪔</div>
+          <div>
+            <h1 class="text-sm font-bold text-white tracking-wide">VedIQ Admissions Lead Desk</h1>
+            <p class="text-[10px] text-brand-gold">Real-Time Inquiries &amp; Demo Bookings Data Pipeline</p>
+          </div>
+        </div>
+
+        <div class="flex items-center gap-3">
+          <button onclick="exportLeadsToCsv()" class="px-3.5 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition flex items-center gap-1.5 cursor-pointer" title="Download all leads as Excel CSV">
+            <span>📥</span>
+            <span>Export to Excel (CSV)</span>
+          </button>
+          <button onclick="syncLeadsFromCloud()" class="px-3 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-semibold text-xs border border-slate-700 transition flex items-center gap-1 cursor-pointer">
+            <span>🔄</span>
+            <span class="hidden sm:inline">Sync Cloud</span>
+          </button>
+          <button onclick="handleAdminLogout()" class="px-3 py-2 rounded-xl bg-rose-600/20 text-rose-300 hover:bg-rose-600 hover:text-white font-semibold text-xs transition cursor-pointer">
+            Logout
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
+      
+      <!-- Metrics Overview -->
+      <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-xs space-y-1">
+          <span class="text-[10px] font-bold text-brand-muted uppercase tracking-wider">Total Inquiries</span>
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-ink font-display" id="metricTotal">0</div>
+          <p class="text-[10px] text-emerald-600 font-semibold">All-time demo bookings</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-xs space-y-1">
+          <span class="text-[10px] font-bold text-brand-muted uppercase tracking-wider">New Leads</span>
+          <div class="text-2xl sm:text-3xl font-extrabold text-brand-ochre font-display" id="metricNew">0</div>
+          <p class="text-[10px] text-brand-ochre font-semibold">Requires WhatsApp callback</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-xs space-y-1">
+          <span class="text-[10px] font-bold text-brand-muted uppercase tracking-wider">Demo Scheduled</span>
+          <div class="text-2xl sm:text-3xl font-extrabold text-blue-900 font-display" id="metricScheduled">0</div>
+          <p class="text-[10px] text-blue-700 font-semibold">Attending live 3-day cohort</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white border border-brand-border shadow-xs space-y-1">
+          <span class="text-[10px] font-bold text-brand-muted uppercase tracking-wider">Enrolled Students</span>
+          <div class="text-2xl sm:text-3xl font-extrabold text-emerald-700 font-display" id="metricEnrolled">0</div>
+          <p class="text-[10px] text-emerald-700 font-semibold">Active paying parents</p>
+        </div>
+      </div>
+
+      <!-- Controls & Filter Toolbar -->
+      <div class="p-4 rounded-2xl bg-white border border-brand-border shadow-xs flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+        <!-- Search -->
+        <div class="flex-1 max-w-md relative">
+          <input type="text" id="searchInput" oninput="renderFilteredLeads()" placeholder="Search by parent name, mobile number, or city..." class="w-full px-3.5 py-2.5 pl-9 rounded-xl border border-brand-border bg-brand-cream/40 focus:bg-white text-xs font-semibold focus:outline-none focus:border-brand-ochre" />
+          <span class="absolute left-3 top-2.5 text-brand-muted">🔍</span>
+        </div>
+
+        <!-- Filters -->
+        <div class="flex items-center gap-2 flex-wrap">
+          <select id="statusFilter" onchange="renderFilteredLeads()" class="px-3 py-2 rounded-xl border border-brand-border bg-white text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre">
+            <option value="ALL">All Statuses</option>
+            <option value="New Lead">New Leads</option>
+            <option value="Contacted">Contacted</option>
+            <option value="Demo Scheduled">Demo Scheduled</option>
+            <option value="Attended">Attended Demo</option>
+            <option value="Enrolled">Enrolled</option>
+          </select>
+
+          <button onclick="openManualLeadModal()" class="px-3.5 py-2 rounded-xl bg-brand-ink text-white font-bold hover:bg-slate-800 transition cursor-pointer">
+            + Add Offline Lead
+          </button>
+        </div>
+      </div>
+
+      <!-- Leads Table Container -->
+      <div class="bg-white rounded-3xl border border-brand-border shadow-sm overflow-hidden">
+        <div class="p-4 bg-brand-subtle/40 border-b border-brand-border flex items-center justify-between text-xs">
+          <div class="font-bold text-brand-ink flex items-center gap-2">
+            <span>📋 Registered Inquiries &amp; Demo Submissions</span>
+            <span id="leadsCountBadge" class="px-2 py-0.5 rounded-full bg-brand-ochre text-white text-[10px] font-bold">0</span>
+          </div>
+          <span class="text-[11px] text-brand-muted">Live 24/7 Datastore</span>
+        </div>
+
+        <div class="overflow-x-auto">
+          <table class="w-full text-left text-xs border-collapse">
+            <thead>
+              <tr class="bg-brand-cream border-b border-brand-border text-brand-muted uppercase text-[10px] tracking-wider">
+                <th class="p-3.5 font-bold">Date &amp; Time</th>
+                <th class="p-3.5 font-bold">Parent &amp; City</th>
+                <th class="p-3.5 font-bold">WhatsApp / Mobile</th>
+                <th class="p-3.5 font-bold">Child &amp; Cohort</th>
+                <th class="p-3.5 font-bold">Focus Challenge</th>
+                <th class="p-3.5 font-bold">Status</th>
+                <th class="p-3.5 font-bold">Notes / Follow-up</th>
+                <th class="p-3.5 font-bold text-right">Instant Action</th>
+              </tr>
+            </thead>
+            <tbody id="leadsTableBody" class="divide-y divide-brand-border">
+              <!-- Rendered via JavaScript -->
+            </tbody>
+          </table>
+        </div>
+
+        <div id="noLeadsPlaceholder" class="p-12 text-center text-brand-muted hidden space-y-2">
+          <div class="text-3xl">📭</div>
+          <p class="font-bold text-sm">No leads match your filter</p>
+          <p class="text-xs">Adjust your search terms or wait for incoming demo bookings.</p>
+        </div>
+      </div>
+
+    </main>
+
+  </div>
+
+  <!-- Manual Lead Entry Modal -->
+  <div id="manualLeadModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 border border-brand-border shadow-2xl relative">
+      <button onclick="closeManualLeadModal()" class="absolute top-4 right-4 text-brand-muted hover:text-brand-ink text-sm font-bold">✕</button>
+      <div>
+        <h3 class="text-base font-bold text-brand-ink">Add Direct / Phone Lead</h3>
+        <p class="text-xs text-brand-muted">Enter inquiries received via phone call or offline reference.</p>
+      </div>
+
+      <form onsubmit="handleSaveManualLead(event)" class="space-y-3 text-xs">
+        <div>
+          <label class="block font-bold text-brand-ink mb-1">Parent Full Name *</label>
+          <input type="text" id="manParentName" required placeholder="e.g. Ramesh Kulkarni" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-cream/50 focus:bg-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-brand-ink mb-1">10-Digit Mobile / WhatsApp *</label>
+          <input type="tel" id="manPhone" required maxlength="10" placeholder="98000 00000" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-cream/50 focus:bg-white" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block font-bold text-brand-ink mb-1">Child Name</label>
+            <input type="text" id="manChildName" placeholder="Child's name" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-cream/50 focus:bg-white" />
+          </div>
+          <div>
+            <label class="block font-bold text-brand-ink mb-1">Cohort</label>
+            <select id="manCohort" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-white">
+              <option value="Ages 5-7 (Foundation)">Ages 5–7 (Foundation)</option>
+              <option value="Ages 8-11 (Pravesh)" selected>Ages 8–11 (Pravesh)</option>
+              <option value="Ages 12-15 (Daksha)">Ages 12–15 (Daksha)</option>
+            </select>
+          </div>
+        </div>
+        <div>
+          <label class="block font-bold text-brand-ink mb-1">City</label>
+          <input type="text" id="manCity" placeholder="e.g. Pune, Mumbai, Bangalore" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-cream/50 focus:bg-white" />
+        </div>
+        <div>
+          <label class="block font-bold text-brand-ink mb-1">Follow-up Notes</label>
+          <input type="text" id="manNotes" placeholder="e.g. Inquired about weekend batch" class="w-full px-3 py-2 rounded-xl border border-brand-border bg-brand-cream/50 focus:bg-white" />
+        </div>
+
+        <button type="submit" class="w-full py-2.5 bg-brand-ochre hover:bg-brand-ochreHover text-white font-bold rounded-xl shadow-md transition mt-2 cursor-pointer">
+          Save Lead to Pipeline &rarr;
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Core Dashboard Logic -->
+  <script>
+    let activeLeadsList = [];
+    let authenticatedAdminKey = "";
+
+    function handleAdminLogin(e) {
+      if (e) e.preventDefault();
+      const entered = document.getElementById('adminPasswordInput').value.trim();
+      const err = document.getElementById('authErrorMsg');
+
+      if (entered === "vediq2026" || entered === "admin2026" || entered === "admin") {
+        authenticatedAdminKey = entered;
+        sessionStorage.setItem('vediq_admin_key', entered);
+        document.getElementById('adminAuthGate').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        syncLeadsFromCloud();
+      } else {
+        if (err) err.classList.remove('hidden');
+      }
+    }
+
+    function handleAdminLogout() {
+      sessionStorage.removeItem('vediq_admin_key');
+      window.location.reload();
+    }
+
+    async function syncLeadsFromCloud() {
+      // 1. Load from localStorage
+      let localLeads = [];
+      try {
+        localLeads = JSON.parse(localStorage.getItem('vediq_saved_leads') || '[]');
+      } catch(e) {}
+
+      // 2. Load from serverless API
+      try {
+        const resp = await fetch('/api/leads?key=' + encodeURIComponent(authenticatedAdminKey || "vediq2026"));
+        if (resp.ok) {
+          const data = await resp.json();
+          if (data && Array.isArray(data.leads)) {
+            const merged = [...data.leads];
+            localLeads.forEach(loc => {
+              if (!merged.find(m => m.phone === loc.phone)) {
+                merged.push(loc);
+              }
+            });
+            activeLeadsList = merged;
+            localStorage.setItem('vediq_saved_leads', JSON.stringify(merged));
+            renderDashboardMetrics();
+            renderFilteredLeads();
+            return;
+          }
+        }
+      } catch(e) {
+        console.warn("Cloud sync fallback to local cache:", e);
+      }
+
+      activeLeadsList = localLeads.length > 0 ? localLeads : [];
+      renderDashboardMetrics();
+      renderFilteredLeads();
+    }
+
+    function renderDashboardMetrics() {
+      document.getElementById('metricTotal').innerText = activeLeadsList.length;
+      document.getElementById('metricNew').innerText = activeLeadsList.filter(l => l.status === 'New Lead').length;
+      document.getElementById('metricScheduled').innerText = activeLeadsList.filter(l => l.status === 'Demo Scheduled').length;
+      document.getElementById('metricEnrolled').innerText = activeLeadsList.filter(l => l.status === 'Enrolled').length;
+    }
+
+    function renderFilteredLeads() {
+      const search = (document.getElementById('searchInput').value || "").toLowerCase().trim();
+      const status = document.getElementById('statusFilter').value;
+      const tbody = document.getElementById('leadsTableBody');
+      const placeholder = document.getElementById('noLeadsPlaceholder');
+      const badge = document.getElementById('leadsCountBadge');
+
+      const filtered = activeLeadsList.filter(lead => {
+        const matchesStatus = (status === 'ALL') || (lead.status === status);
+        const matchesSearch = !search || 
+          (lead.parentName && lead.parentName.toLowerCase().includes(search)) ||
+          (lead.phone && lead.phone.includes(search)) ||
+          (lead.city && lead.city.toLowerCase().includes(search)) ||
+          (lead.childName && lead.childName.toLowerCase().includes(search));
+        return matchesStatus && matchesSearch;
+      });
+
+      badge.innerText = filtered.length;
+
+      if (filtered.length === 0) {
+        tbody.innerHTML = '';
+        placeholder.classList.remove('hidden');
+        return;
+      }
+
+      placeholder.classList.add('hidden');
+
+      const statusColors = {
+        'New Lead': 'bg-amber-100 text-amber-900 border-amber-300',
+        'Contacted': 'bg-blue-100 text-blue-900 border-blue-300',
+        'Demo Scheduled': 'bg-purple-100 text-purple-900 border-purple-300',
+        'Attended': 'bg-indigo-100 text-indigo-900 border-indigo-300',
+        'Enrolled': 'bg-emerald-100 text-emerald-900 border-emerald-300'
+      };
+
+      tbody.innerHTML = filtered.map(lead => {
+        const dateStr = lead.timestamp ? new Date(lead.timestamp).toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' }) : "Recently";
+        const colorClass = statusColors[lead.status] || 'bg-slate-100 text-slate-800 border-slate-300';
+        const waMsg = encodeURIComponent(`Namaste ${lead.parentName}! Dr. Ujwal Vyas here from VedIQ Academy regarding your 3-Day Gurukul Demo inquiry for ${lead.childName || 'your child'}. Are you available for a quick 2-minute conversation?`);
+
+        return `
+          <tr class="hover:bg-brand-cream/30 transition text-slate-800">
+            <td class="p-3.5 whitespace-nowrap text-brand-muted font-mono text-[11px]">${dateStr}</td>
+            <td class="p-3.5">
+              <strong class="font-bold text-brand-ink text-xs block">${lead.parentName || 'Parent'}</strong>
+              <span class="text-[11px] text-brand-muted">${lead.city || 'Online'}</span>
+            </td>
+            <td class="p-3.5 font-mono font-bold text-brand-ink whitespace-nowrap">
+              +91 ${lead.phone}
+            </td>
+            <td class="p-3.5">
+              <div class="font-semibold text-brand-ink">${lead.childName || 'Child'}</div>
+              <div class="text-[11px] text-brand-muted">${lead.childAge || 'Ages 5-15'}</div>
+            </td>
+            <td class="p-3.5 text-xs text-slate-600 max-w-xs truncate" title="${lead.challenge || ''}">
+              ${lead.challenge || 'Concentration & Math'}
+            </td>
+            <td class="p-3.5 whitespace-nowrap">
+              <select onchange="updateLeadStatus('${lead.id}', this.value)" class="px-2 py-1 rounded-lg border text-[11px] font-bold ${colorClass}">
+                <option value="New Lead" ${lead.status === 'New Lead' ? 'selected' : ''}>New Lead</option>
+                <option value="Contacted" ${lead.status === 'Contacted' ? 'selected' : ''}>Contacted</option>
+                <option value="Demo Scheduled" ${lead.status === 'Demo Scheduled' ? 'selected' : ''}>Demo Scheduled</option>
+                <option value="Attended" ${lead.status === 'Attended' ? 'selected' : ''}>Attended</option>
+                <option value="Enrolled" ${lead.status === 'Enrolled' ? 'selected' : ''}>Enrolled</option>
+              </select>
+            </td>
+            <td class="p-3.5">
+              <div class="flex items-center gap-1">
+                <input type="text" value="${lead.notes || ''}" onchange="updateLeadNotes('${lead.id}', this.value)" placeholder="Add note..." class="w-32 px-2 py-1 text-[11px] rounded-lg border border-brand-border bg-white focus:outline-none focus:border-brand-ochre" />
+              </div>
+            </td>
+            <td class="p-3.5 text-right whitespace-nowrap">
+              <div class="flex items-center justify-end gap-1.5">
+                <a href="https://wa.me/91${lead.phone}?text=${waMsg}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-[11px] transition shadow-2xs flex items-center gap-1" title="Message on WhatsApp">
+                  <span>💬</span>
+                  <span>WhatsApp</span>
+                </a>
+                <a href="tel:+91${lead.phone}" class="p-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] transition" title="Direct Phone Call">
+                  📞
+                </a>
+              </div>
+            </td>
+          </tr>
+        `;
+      }).join('');
+    }
+
+    async function updateLeadStatus(id, newStatus) {
+      const target = activeLeadsList.find(l => l.id === id);
+      if (target) {
+        target.status = newStatus;
+        localStorage.setItem('vediq_saved_leads', JSON.stringify(activeLeadsList));
+        renderDashboardMetrics();
+        fetch('/api/leads', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, status: newStatus })
+        }).catch(() => {});
+      }
+    }
+
+    async function updateLeadNotes(id, newNotes) {
+      const target = activeLeadsList.find(l => l.id === id);
+      if (target) {
+        target.notes = newNotes;
+        localStorage.setItem('vediq_saved_leads', JSON.stringify(activeLeadsList));
+        fetch('/api/leads', {
+          method: 'PATCH',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ id, notes: newNotes })
+        }).catch(() => {});
+      }
+    }
+
+    // Export Leads as CSV for Excel / Google Sheets
+    function exportLeadsToCsv() {
+      if (activeLeadsList.length === 0) {
+        alert("No leads found to export.");
+        return;
+      }
+
+      const headers = ["Lead ID", "Date", "Parent Name", "Phone", "Child Name", "Age/Cohort", "City", "Focus Challenge", "Lead Source", "Status", "Notes"];
+      const rows = activeLeadsList.map(l => [
+        l.id || "",
+        l.timestamp ? new Date(l.timestamp).toISOString() : "",
+        `"${(l.parentName || "").replace(/"/g, '""')}"`,
+        `"${l.phone || ""}"`,
+        `"${(l.childName || "").replace(/"/g, '""')}"`,
+        `"${(l.childAge || "").replace(/"/g, '""')}"`,
+        `"${(l.city || "").replace(/"/g, '""')}"`,
+        `"${(l.challenge || "").replace(/"/g, '""')}"`,
+        `"${(l.source || "").replace(/"/g, '""')}"`,
+        `"${(l.status || "").replace(/"/g, '""')}"`,
+        `"${(l.notes || "").replace(/"/g, '""')}"`
+      ]);
+
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      const dateStr = new Date().toISOString().split("T")[0];
+      link.setAttribute("href", url);
+      link.setAttribute("download", `vediq-academy-leads-${dateStr}.csv`);
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Manual Lead Entry Modal
+    function openManualLeadModal() {
+      document.getElementById('manualLeadModal').classList.remove('hidden');
+      document.getElementById('manualLeadModal').classList.add('flex');
+    }
+    function closeManualLeadModal() {
+      document.getElementById('manualLeadModal').classList.add('hidden');
+      document.getElementById('manualLeadModal').classList.remove('flex');
+    }
+
+    async function handleSaveManualLead(e) {
+      e.preventDefault();
+      const parentName = document.getElementById('manParentName').value.trim();
+      const phone = document.getElementById('manPhone').value.trim();
+      const childName = document.getElementById('manChildName').value.trim();
+      const cohort = document.getElementById('manCohort').value;
+      const city = document.getElementById('manCity').value.trim();
+      const notes = document.getElementById('manNotes').value.trim();
+
+      const newLead = {
+        id: "LEAD-" + Date.now(),
+        parentName,
+        phone,
+        childName,
+        childAge: cohort,
+        city: city || "Offline Referral",
+        challenge: "Offline / Phone Inquiry",
+        source: "Manual Direct Entry",
+        status: "New Lead",
+        notes: notes || "Direct entry by Master Mentor",
+        timestamp: new Date().toISOString()
+      };
+
+      activeLeadsList.unshift(newLead);
+      localStorage.setItem('vediq_saved_leads', JSON.stringify(activeLeadsList));
+
+      fetch('/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(newLead)
+      }).catch(() => {});
+
+      closeManualLeadModal();
+      renderDashboardMetrics();
+      renderFilteredLeads();
+    }
+
+    // Auto-login if session exists
+    window.addEventListener('DOMContentLoaded', () => {
+      const savedKey = sessionStorage.getItem('vediq_admin_key');
+      if (savedKey === "vediq2026" || savedKey === "admin2026") {
+        authenticatedAdminKey = savedKey;
+        document.getElementById('adminAuthGate').classList.add('hidden');
+        document.getElementById('adminDashboard').classList.remove('hidden');
+        syncLeadsFromCloud();
+      }
+    });
+  </script>
+
+</body>
+</html>

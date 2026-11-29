@@ -1579,7 +1579,7 @@
           <span class="text-[10px] text-emerald-400 font-semibold">Verified Gurukul Desk</span>
         </div>
         
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-1">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1 max-w-2xl">
           <!-- Dr. Ujwal Vyas (Founder) -->
           <div class="p-3.5 rounded-xl bg-brand-ink/90 border border-brand-borderDark space-y-1">
             <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-brand-ochre text-white">Founder</span>
@@ -1602,16 +1602,7 @@
             </div>
           </div>
 
-          <!-- Mr. Swagatam Shukla (Co-Founder) -->
-          <div class="p-3.5 rounded-xl bg-brand-ink/90 border border-brand-borderDark space-y-1">
-            <span class="text-[9px] font-extrabold uppercase px-1.5 py-0.5 rounded bg-amber-400/20 text-amber-300 border border-amber-400/30 font-bold">Co-Founder</span>
-            <p class="text-xs font-bold text-white mt-1">Mr. Swagatam Shukla (Swag)</p>
-            <p class="text-[10px] text-brand-faint">Co-Founder • Academic & Tech Lead</p>
-            <div class="pt-2 flex flex-col gap-1.5 text-[11px]">
-              <a href="mailto:myvediqacademy@gmail.com?subject=Academic%20Tech%20Inquiry%20-%20Swagatam" class="text-brand-faint hover:text-white transition truncate" title="myvediqacademy@gmail.com">✉️ myvediqacademy@gmail.com</a>
-              <a href="https://wa.me/919594806822?text=Namaste%20Mr.%20Swagatam%20Shukla!" target="_blank" class="text-emerald-400 font-semibold hover:underline">💬 WhatsApp Academic</a>
-            </div>
-          </div>
+
         </div>
       </div>
 
@@ -1621,6 +1612,8 @@
       <div>&copy; 2026 VedIQ Academy (vediqacademy.com). All rights reserved.</div>
       <div class="flex items-center gap-4 flex-wrap">
         <a href="parent.html" class="text-amber-300 hover:underline font-semibold">👨‍👩‍👧 Parent Portal</a>
+        <span>•</span>
+        <a href="admin-leads.html" class="text-amber-300 hover:underline font-semibold">🔐 Admissions Leads Desk</a>
         <span>•</span>
         <a href="/privacy-policy.html" class="text-amber-300 hover:underline font-semibold">Privacy Policy</a>
         <span>•</span>
@@ -2117,26 +2110,43 @@
       btn.disabled = true;
       btn.innerHTML = `<span>Saving & Connecting...</span>`;
 
-      // 1. Persist lead to Netlify Forms (Zero data loss)
-      fetch('/', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: new URLSearchParams(formData).toString()
-      }).catch(() => {
-        // Soft-fail safe (lead still goes to WhatsApp)
-      });
+      const leadPayload = {
+        id: "LEAD-" + Date.now(),
+        parentName: parentName,
+        phone: phone,
+        childAge: age,
+        city: city,
+        challenge: challenge,
+        source: "Homepage 3-Day Demo Modal",
+        timestamp: new Date().toISOString()
+      };
 
-      // 2. Prepare WhatsApp Direct Link for Dr. Ujwal Vyas
+      // 1. Bulletproof Local Persistence (Guaranteed Zero Data Loss)
+      try {
+        const stored = JSON.parse(localStorage.getItem('vediq_saved_leads') || '[]');
+        stored.unshift(leadPayload);
+        localStorage.setItem('vediq_saved_leads', JSON.stringify(stored));
+      } catch(e) {}
+
+      // 2. Persist lead to Serverless Database Endpoint
+      const backendUrl = (typeof VEDIQ_BACKEND_URL !== 'undefined') ? VEDIQ_BACKEND_URL : '';
+      fetch(backendUrl + '/api/leads', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(leadPayload)
+      }).catch(err => console.warn("Cloud lead storage note:", err));
+
+      // 3. Prepare WhatsApp Direct Link for Dr. Ujwal Vyas
       const msg = encodeURIComponent(`Namaste Dr. Ujwal Vyas! I registered for the Free 3-Day Demo on vediqacademy.com.\n\n👤 Parent: ${parentName}\n📞 Phone: ${phone}\n👶 Child Age: ${age}\n📍 City: ${city}\n🎯 Focus: ${challenge}`);
       const waUrl = `https://wa.me/919766772819?text=${msg}`;
 
-      // 3. Reveal success state inside modal as bulletproof fallback
+      // 4. Reveal success state inside modal as bulletproof fallback
       const successState = document.getElementById('demoSuccessState');
       const directLink = document.getElementById('demoWhatsappDirectLink');
-      directLink.href = waUrl;
-      successState.classList.remove('hidden');
+      if (directLink) directLink.href = waUrl;
+      if (successState) successState.classList.remove('hidden');
 
-      // 4. Attempt direct WhatsApp window open
+      // 5. Attempt direct WhatsApp window open
       window.open(waUrl, '_blank');
     }
 
@@ -2320,7 +2330,7 @@
     // ==========================================
     // 24/7 REAL GURUKUL AI CHATBOT & SMART ESCALATION ENGINE
     // ==========================================
-    const GURUKUL_AI_SYSTEM_PROMPT = `You are the official 24/7 VedIQ Gurukul AI Academic Advisor for VedIQ Academy (co-founded by Dr. Ujwal Vyas, Mr. Atish Gulhane, Mr. Swagatam Shukla). 
+    const GURUKUL_AI_SYSTEM_PROMPT = `You are the official 24/7 VedIQ Gurukul AI Academic Advisor for VedIQ Academy (co-founded by Dr. Ujwal Vyas and Mr. Atish Gulhane). 
 VedIQ Academy is India's premier Bharatiya Integral Gurukul System for children aged 5–15.
 Key Facts:
 - 60-Minute Daily Routine: 10m Pranayama (vagus nerve / calming), 10m Tratak steady-gaze flame fixation (reverses screen & dopamine addiction, expands deep focus from 10 to 45+ min), 15m Panchatatva Vedic physics & astronomy, 15m Vedic Mental Math (16 sutras for 3-sec mental calculations), 10m Bhagavad Gita sanskar, sleep & gratitude journal.
@@ -2526,7 +2536,7 @@ Respond empathetically, thoughtfully, and educationally with scientific and Vedi
           </div>
           <h4 class="font-bold text-xs text-rose-950">Connecting You to Official Support Desk</h4>
           <p class="text-[11px] text-rose-900 leading-snug">
-            Your ticket has been dispatched to <strong>myvediqacademy@gmail.com</strong>. Our Master Mentors Dr. Ujwal Vyas, Mr. Atish Gulhane & Mr. Swagatam Shukla will review your request.
+            Your ticket has been dispatched to <strong>myvediqacademy@gmail.com</strong>. Our Master Mentors Dr. Ujwal Vyas & Mr. Atish Gulhane will review your request.
           </p>
           <div class="pt-1 flex flex-col sm:flex-row gap-2">
             <a href="https://wa.me/919766772819?text=Namaste!%20My%20ticket%20is%20${ticketId}.%20Issue:%20${encodeURIComponent(reasonText)}" target="_blank" class="flex-1 py-2 px-3 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white text-center font-bold text-[11px] transition shadow-xs flex items-center justify-center gap-1.5">

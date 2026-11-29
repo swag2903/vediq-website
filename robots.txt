@@ -2,6 +2,7 @@ User-agent: *
 Allow: /
 Disallow: /parent.html
 Disallow: /teacher.html
+Disallow: /admin-leads.html
 Disallow: /api/
 Disallow: /.netlify/
 Disallow: /scratch/
@@ -11,6 +12,7 @@ User-agent: Googlebot
 Allow: /
 Disallow: /parent.html
 Disallow: /teacher.html
+Disallow: /admin-leads.html
 Disallow: /api/
 
 Sitemap: https://vediqacademy.com/sitemap.xml
