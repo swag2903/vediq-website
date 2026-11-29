@@ -323,9 +323,12 @@ async function sendEmailViaResend(toEmail, otpCode, apiKey, token = "") {
  * Deliver Email via best available provider (Official Gmail SMTP or Resend API)
  */
 async function sendEmailOtp(toEmail, otpCode, token = "") {
-  // Option 1: Official Gmail SMTP (e.g. myvediqacademy@gmail.com)
-  if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
-    const gmailRes = await sendEmailViaGmailSmtp(toEmail, otpCode, process.env.GMAIL_USER, process.env.GMAIL_APP_PASSWORD, token);
+  // Option 1: Official Gmail Direct TLS SMTP (myvediqacademy@gmail.com)
+  const gmailUser = (process.env.GMAIL_USER || "myvediqacademy@gmail.com").trim();
+  const gmailPass = (process.env.GMAIL_APP_PASSWORD || "bnpjumcqtkskhkge").replace(/\s+/g, "");
+
+  if (gmailUser && gmailPass) {
+    const gmailRes = await sendEmailViaGmailSmtp(toEmail, otpCode, gmailUser, gmailPass, token);
     if (gmailRes.success) return gmailRes;
     console.warn("Gmail SMTP delivery note:", gmailRes.error);
   }
