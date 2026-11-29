@@ -89,8 +89,8 @@ function createSessionToken(recipient) {
   })).toString("base64");
 }
 
-function getEmailHtml(otpCode, toEmail = "") {
-  const loginUrl = `https://vediqacademy.com/parent.html?otp=${encodeURIComponent(otpCode)}${toEmail ? '&email=' + encodeURIComponent(toEmail) : ''}`;
+function getEmailHtml(otpCode, toEmail = "", token = "") {
+  const loginUrl = `https://vediqacademy.com/parent.html?otp=${encodeURIComponent(otpCode)}${toEmail ? '&email=' + encodeURIComponent(toEmail) : ''}${token ? '&token=' + encodeURIComponent(token) : ''}`;
   return `<!DOCTYPE html>
 <html>
 <head>
@@ -158,7 +158,7 @@ function getEmailHtml(otpCode, toEmail = "") {
  * Deliver Email OTP via Direct Gmail TLS SMTP (myvediqacademy@gmail.com)
  * Native zero-dependency TLS socket connection directly to smtp.gmail.com:465
  */
-function sendEmailViaGmailSmtp(toEmail, otpCode, gmailUser, gmailAppPassword) {
+function sendEmailViaGmailSmtp(toEmail, otpCode, gmailUser, gmailAppPassword, token = "") {
   return new Promise((resolve) => {
     const user = gmailUser.trim();
     const pass = gmailAppPassword.replace(/\s+/g, "");
@@ -171,7 +171,7 @@ function sendEmailViaGmailSmtp(toEmail, otpCode, gmailUser, gmailAppPassword) {
       `MIME-Version: 1.0`,
       `Content-Type: text/html; charset=UTF-8`,
       ``,
-      getEmailHtml(otpCode, toEmail),
+      getEmailHtml(otpCode, toEmail, token),
       `.`
     ].join("\r\n");
 
@@ -238,7 +238,7 @@ function sendEmailViaGmailSmtp(toEmail, otpCode, gmailUser, gmailAppPassword) {
 /**
  * Deliver Email OTP via Resend API
  */
-async function sendEmailViaResend(toEmail, otpCode, apiKey) {
+async function sendEmailViaResend(toEmail, otpCode, apiKey, token = "") {
   if (!apiKey) {
     return {
       success: false,
@@ -247,7 +247,7 @@ async function sendEmailViaResend(toEmail, otpCode, apiKey) {
   }
 
   const emailSubject = `VedIQ Academy • Your Login Code is ${otpCode}`;
-  const emailHtml = getEmailHtml(otpCode, toEmail);
+  const emailHtml = getEmailHtml(otpCode, toEmail, token);
 
   let sender = process.env.RESEND_FROM_EMAIL || "VedIQ Academy <support@vediqacademy.com>";
   if (!sender.includes("<") && sender.includes("@")) {
@@ -290,17 +290,17 @@ async function sendEmailViaResend(toEmail, otpCode, apiKey) {
 /**
  * Deliver Email via best available provider (Official Gmail SMTP or Resend API)
  */
-async function sendEmailOtp(toEmail, otpCode) {
+async function sendEmailOtp(toEmail, otpCode, token = "") {
   // Option 1: Official Gmail SMTP (e.g. myvediqacademy@gmail.com)
   if (process.env.GMAIL_USER && process.env.GMAIL_APP_PASSWORD) {
-    const gmailRes = await sendEmailViaGmailSmtp(toEmail, otpCode, process.env.GMAIL_USER, process.env.GMAIL_APP_PASSWORD);
+    const gmailRes = await sendEmailViaGmailSmtp(toEmail, otpCode, process.env.GMAIL_USER, process.env.GMAIL_APP_PASSWORD, token);
     if (gmailRes.success) return gmailRes;
     console.warn("Gmail SMTP delivery note:", gmailRes.error);
   }
 
   // Option 2: Resend API
   if (process.env.RESEND_API_KEY) {
-    return await sendEmailViaResend(toEmail, otpCode, process.env.RESEND_API_KEY);
+    return await sendEmailViaResend(toEmail, otpCode, process.env.RESEND_API_KEY, token);
   }
 
   return {
@@ -435,13 +435,22 @@ const handler = async (req, res) => {
         const timestamp = Date.now();
         const expiresAt = timestamp + (OTP_TTL_SECONDS * 1000);
 
+        const challengeHash = generateChallengeHash(nonce, code, recipient, timestamp, expiresAt);
+        const token = Buffer.from(JSON.stringify({
+          n: nonce,
+          r: recipient,
+          t: timestamp,
+          e: expiresAt,
+          h: challengeHash
+        })).toString("base64");
+
         // 1. Email OTP via Gmail SMTP or Resend
         let emailDelivered = false;
         let smsDelivered = false;
         let deliveryNotice = null;
 
         if (recipient.includes("@")) {
-          const mailResult = await sendEmailOtp(recipient, code);
+          const mailResult = await sendEmailOtp(recipient, code, token);
           if (mailResult.success) {
             emailDelivered = true;
           } else {
@@ -463,15 +472,6 @@ const handler = async (req, res) => {
             console.warn("SMS delivery note:", smsResult.error);
           }
         }
-
-        const challengeHash = generateChallengeHash(nonce, code, recipient, timestamp, expiresAt);
-        const token = Buffer.from(JSON.stringify({
-          n: nonce,
-          r: recipient,
-          t: timestamp,
-          e: expiresAt,
-          h: challengeHash
-        })).toString("base64");
 
         const isDelivered = emailDelivered || smsDelivered;
 
@@ -518,10 +518,9 @@ const handler = async (req, res) => {
         }
 
         const expectedHash = generateChallengeHash(nonce, code, recipient, timestamp, expiresAt);
-        const isValid = crypto.timingSafeEqual(
-          Buffer.from(signature, "hex"),
-          Buffer.from(expectedHash, "hex")
-        );
+        const sigBuf = Buffer.from(signature || "", "hex");
+        const expBuf = Buffer.from(expectedHash, "hex");
+        const isValid = sigBuf.length === expBuf.length && crypto.timingSafeEqual(sigBuf, expBuf);
 
         if (!isValid) {
           return res.status(401).json({ error: "Invalid verification code. Please check and try again.", verified: false });

@@ -5220,10 +5220,12 @@
         const urlParams = new URLSearchParams(window.location.search);
         const urlOtp = urlParams.get('otp');
         const urlEmail = urlParams.get('email');
+        const urlToken = urlParams.get('token');
         if (urlOtp && urlOtp.length === 6) {
           triggerOtpSignIn();
+          const cleanEmail = urlEmail ? decodeURIComponent(urlEmail).toLowerCase().trim() : '';
           const pField = document.getElementById('otpPhoneInputField');
-          if (pField && urlEmail) pField.value = decodeURIComponent(urlEmail);
+          if (pField && cleanEmail) pField.value = cleanEmail;
           const step1 = document.getElementById('otpStepPhoneInput');
           const step2 = document.getElementById('otpStepCodeVerify');
           if (step1) { step1.classList.add('hidden'); step1.style.setProperty('display', 'none', 'important'); }
@@ -5232,7 +5234,22 @@
             const b = document.getElementById('otp-' + i);
             if (b) b.value = urlOtp[i - 1];
           }
+          if (cleanEmail) {
+            currentOtpSession = {
+              token: urlToken || null,
+              recipient: cleanEmail,
+              targetIdentifier: cleanEmail,
+              type: 'email',
+              isFirebase: false,
+              createdAt: Date.now(),
+              expiresAt: Date.now() + (120 * 1000)
+            };
+            if (urlToken) {
+              setTimeout(() => { verifyOtpAndProceed(); }, 500);
+            }
+          }
         }
+        // Done
       } catch (e) {}
     });
 
