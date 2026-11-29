@@ -118,10 +118,15 @@ function getEmailHtml(otpCode, toEmail = "", token = "") {
         </p>
 
         <!-- 6-Digit OTP Box -->
-        <div style="background-color: #FAF8F5; border: 2px dashed #C86D24; border-radius: 14px; padding: 18px 24px; margin: 0 auto 16px auto; display: inline-block;">
-          <span style="font-family: 'Courier New', Courier, monospace; font-size: 34px; font-weight: 800; letter-spacing: 8px; color: #C86D24; user-select: all; -webkit-user-select: all;">
+        <div style="background-color: #FAF8F5; border: 2px dashed #C86D24; border-radius: 14px; padding: 18px 28px; margin: 0 auto 14px auto; display: inline-block;">
+          <span style="font-family: 'Courier New', Courier, monospace; font-size: 36px; font-weight: 800; letter-spacing: 8px; color: #C86D24; user-select: all; -webkit-user-select: all;">
             ${otpCode}
           </span>
+          <div style="margin-top: 6px;">
+            <span style="display: inline-block; font-size: 11px; font-weight: 700; color: #B05917; background-color: #FDF7EC; border: 1px solid #E8E2D8; border-radius: 6px; padding: 3px 10px;">
+              📋 Tap / Double-Click Code to Copy
+            </span>
+          </div>
         </div>
 
         <!-- 1-Click Instant Login Button -->
