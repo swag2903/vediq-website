@@ -163,11 +163,35 @@ function getEmailHtml(otpCode, toEmail = "", token = "") {
  * Deliver Email OTP via Direct Gmail TLS SMTP (myvediqacademy@gmail.com)
  * Native zero-dependency TLS socket connection directly to smtp.gmail.com:465
  */
-function sendEmailViaGmailSmtp(toEmail, otpCode, gmailUser, gmailAppPassword, token = "") {
+async function sendEmailViaGmailSmtp(toEmail, otpCode, gmailUser, gmailAppPassword, token = "") {
+  const user = gmailUser.trim();
+  const pass = gmailAppPassword.replace(/\s+/g, "");
+  const emailSubject = `VedIQ Academy • Your Login Code is ${otpCode}`;
+  const htmlContent = getEmailHtml(otpCode, toEmail, token);
+
+  // Method 1: Industry-standard Nodemailer (Supported natively on Vercel)
+  try {
+    const nodemailer = require("nodemailer");
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: { user, pass },
+      tls: { rejectUnauthorized: false }
+    });
+
+    const info = await transporter.sendMail({
+      from: `"VedIQ Academy" <${user}>`,
+      to: toEmail,
+      subject: emailSubject,
+      html: htmlContent
+    });
+
+    return { success: true, messageId: info.messageId, provider: `Gmail (${user})` };
+  } catch (nmErr) {
+    console.warn("Nodemailer dispatch note:", nmErr.message);
+  }
+
+  // Method 2: Direct TLS socket fallback
   return new Promise((resolve) => {
-    const user = gmailUser.trim();
-    const pass = gmailAppPassword.replace(/\s+/g, "");
-    const emailSubject = `VedIQ Academy • Your Login Code is ${otpCode}`;
     const rawEmail = [
       `From: "VedIQ Academy" <${user}>`,
       `To: <${toEmail}>`,
