@@ -250,7 +250,7 @@
         <span class="px-1.5 py-0.5 rounded-full bg-brand-ochre text-white text-[9px] font-extrabold uppercase">New</span>
       </button>
       <button type="button" id="tabBtnPayments" onclick="switchTeacherTab('payments')" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2">
-        <span>ðŸ’³ Payment &amp; Fee Management</span>
+        <span>💳 Payment &amp; Fee Management</span>
         <span id="adminPendingBadge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold uppercase">0 Pending</span>
       </button>
     </div>
@@ -455,8 +455,8 @@
 
         <div class="z-10 space-y-1">
           <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-brand-ochre/20 text-amber-300 text-[11px] font-bold border border-brand-ochre/40">
-            <span>ðŸ’³ Payment &amp; Tuition Hub</span>
-            <span class="text-white">â€¢</span>
+            <span>💳 Payment &amp; Tuition Hub</span>
+            <span class="text-white">•</span>
             <span>Zero-Trust Verification</span>
           </div>
           <h2 class="font-display font-bold text-xl sm:text-2xl text-white">
@@ -475,7 +475,7 @@
           </div>
           <div class="bg-slate-900/90 border border-slate-700/80 rounded-2xl px-4 py-2.5 text-center shadow-md">
             <span class="text-[10px] text-slate-400 block uppercase font-bold">Verified Fees</span>
-            <span id="metricVerifiedTotal" class="text-lg font-extrabold text-emerald-400">â‚¹0</span>
+            <span id="metricVerifiedTotal" class="text-lg font-extrabold text-emerald-400">₹0</span>
           </div>
         </div>
       </div>
@@ -483,16 +483,16 @@
       <!-- Payment Sub-Navigation Switcher -->
       <div class="bg-white rounded-2xl border border-brand-border p-2 shadow-xs flex items-center gap-1.5 flex-wrap">
         <button type="button" onclick="switchPaymentsSubTab('queue')" id="btnPaySub-queue" class="pay-sub-btn px-4 py-2 rounded-xl bg-brand-ochre text-white text-xs font-bold transition shadow-xs cursor-pointer flex items-center gap-1.5">
-          <span>â³</span>
+          <span>⏳</span>
           <span>Pending UTR Queue</span>
           <span id="badgeSubPending" class="ml-1 px-1.5 py-0.2 rounded-full bg-white/20 text-white text-[9px] font-extrabold">0</span>
         </button>
         <button type="button" onclick="switchPaymentsSubTab('ledger')" id="btnPaySub-ledger" class="pay-sub-btn px-4 py-2 rounded-xl bg-transparent hover:bg-brand-cream text-brand-muted hover:text-brand-ink text-xs font-semibold transition cursor-pointer flex items-center gap-1.5">
-          <span>ðŸ“‹</span>
+          <span>📋</span>
           <span>Payment &amp; Tax Ledger</span>
         </button>
         <button type="button" onclick="switchPaymentsSubTab('settings')" id="btnPaySub-settings" class="pay-sub-btn px-4 py-2 rounded-xl bg-transparent hover:bg-brand-cream text-brand-muted hover:text-brand-ink text-xs font-semibold transition cursor-pointer flex items-center gap-1.5">
-          <span>âš™ï¸</span>
+          <span>⚙️</span>
           <span>UPI QR &amp; Gateway Settings</span>
         </button>
       </div>
@@ -503,7 +503,7 @@
           <!-- Dynamically populated -->
         </div>
         <div id="adminPendingEmptyState" class="hidden bg-white rounded-3xl p-10 border border-brand-border text-center space-y-2">
-          <div class="text-4xl">ðŸŽ‰</div>
+          <div class="text-4xl">🎉</div>
           <h3 class="font-bold text-sm text-brand-ink">Zero Pending Verifications</h3>
           <p class="text-xs text-brand-muted max-w-sm mx-auto">
             All parent UPI submissions have been verified and receipts dispatched.
@@ -526,7 +526,7 @@
               <option value="rejected">Rejected</option>
             </select>
             <button type="button" onclick="exportPaymentsCsv()" class="px-3.5 py-2.5 rounded-xl bg-brand-ink hover:bg-slate-800 text-white font-bold text-xs transition shadow-xs flex items-center gap-1.5 cursor-pointer whitespace-nowrap">
-              <span>ðŸ“¥</span>
+              <span>📥</span>
               <span>Export CSV</span>
             </button>
           </div>
@@ -589,7 +589,7 @@
 
           <!-- Course Fees Breakdown -->
           <div class="space-y-2 pt-2 border-t border-brand-border">
-            <label class="block text-xs font-bold text-brand-ink uppercase tracking-wider">Course Fees Configuration (â‚¹ INR)</label>
+            <label class="block text-xs font-bold text-brand-ink uppercase tracking-wider">Course Fees Configuration (₹ INR)</label>
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
                 <label class="block text-[11px] text-brand-muted font-semibold">Basic Tier</label>
@@ -618,17 +618,17 @@
             <div class="flex items-center gap-3 pt-1">
               <label class="flex items-center gap-2 cursor-pointer text-slate-500">
                 <input type="checkbox" id="settingEnableRazorpay" class="w-4 h-4 text-brand-ochre rounded" />
-                <span>Razorpay Automated Gateway (Prepared â€” Ready when activated)</span>
+                <span>Razorpay Automated Gateway (Prepared — Ready when activated)</span>
               </label>
             </div>
           </div>
 
           <div class="pt-2 flex items-center gap-3">
             <button type="submit" id="btnSavePaymentSettings" class="px-5 py-3 rounded-xl bg-brand-ochre hover:bg-brand-ochreHover text-white font-bold text-xs transition shadow-md cursor-pointer flex items-center gap-1.5">
-              <span>ðŸ’¾</span>
+              <span>💾</span>
               <span>Save Payment Settings &amp; Sync Cloud</span>
             </button>
-            <span id="saveSettingsNotice" class="hidden text-xs text-emerald-700 font-bold">âœ“ Saved!</span>
+            <span id="saveSettingsNotice" class="hidden text-xs text-emerald-700 font-bold">✓ Saved!</span>
           </div>
         </form>
       </div>
@@ -1827,7 +1827,7 @@
       const bSub = document.getElementById('badgeSubPending');
 
       if (mPending) mPending.innerText = pending.length;
-      if (mVerified) mVerified.innerText = `â‚¹${verifiedTotal.toLocaleString('en-IN')}`;
+      if (mVerified) mVerified.innerText = `₹${verifiedTotal.toLocaleString('en-IN')}`;
       if (bTop) {
         bTop.innerText = `${pending.length} Pending`;
         bTop.className = pending.length > 0 ? "px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold uppercase animate-pulse" : "px-1.5 py-0.5 rounded-full bg-slate-700 text-slate-300 text-[9px] font-bold uppercase";
@@ -1859,18 +1859,18 @@
             <div class="space-y-1.5 min-w-0">
               <div class="flex items-center gap-2 flex-wrap">
                 <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-800 border border-amber-300 text-[10px] font-bold uppercase">
-                  â³ Awaiting Verification
+                  ⏳ Awaiting Verification
                 </span>
                 <span class="text-xs text-brand-muted">Submitted ${subDate}</span>
               </div>
               <h4 class="font-bold text-sm sm:text-base text-brand-ink">
-                ${p.childName} <span class="text-xs font-normal text-brand-muted">(${p.studentId} â€¢ ${p.cohort || 'Pravesh'})</span>
+                ${p.childName} <span class="text-xs font-normal text-brand-muted">(${p.studentId} • ${p.cohort || 'Pravesh'})</span>
               </h4>
               <div class="text-xs text-brand-muted">
-                Parent: <strong class="text-brand-ink">${p.parentName}</strong> â€¢ Phone: <strong class="text-brand-ink">${p.parentPhone || 'N/A'}</strong> ${p.parentEmail ? 'â€¢ ' + p.parentEmail : ''}
+                Parent: <strong class="text-brand-ink">${p.parentName}</strong> • Phone: <strong class="text-brand-ink">${p.parentPhone || 'N/A'}</strong> ${p.parentEmail ? '• ' + p.parentEmail : ''}
               </div>
               <div class="flex items-center gap-3 pt-1 text-xs">
-                <div>Amount: <strong class="text-brand-ochre text-sm font-extrabold">â‚¹${p.amount}</strong></div>
+                <div>Amount: <strong class="text-brand-ochre text-sm font-extrabold">₹${p.amount}</strong></div>
                 <div>UPI UTR: <strong class="font-mono bg-white px-2 py-0.5 rounded border border-brand-border text-brand-ink">${p.utrNumber}</strong></div>
               </div>
               ${p.adminNotes ? `<div class="text-[11px] text-brand-muted italic mt-1">Note: "${p.adminNotes}"</div>` : ''}
@@ -1879,11 +1879,11 @@
             <!-- Action Buttons -->
             <div class="flex items-center gap-2 shrink-0 w-full md:w-auto">
               <button type="button" onclick="adminVerifyPayment('${p.paymentId}')" class="flex-1 md:flex-initial px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs shadow-xs transition cursor-pointer flex items-center justify-center gap-1.5">
-                <span>âœ“</span>
+                <span>✓</span>
                 <span>Verify &amp; Issue Receipt</span>
               </button>
               <button type="button" onclick="adminRejectPayment('${p.paymentId}')" class="px-3.5 py-2.5 rounded-xl bg-white hover:bg-rose-50 border border-rose-300 text-rose-700 font-bold text-xs transition cursor-pointer">
-                âœ• Reject
+                ✕ Reject
               </button>
             </div>
           </div>
@@ -1923,9 +1923,9 @@
         });
 
         const statusBadges = {
-          'verified': '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 text-[10px]">âœ“ Paid</span>',
-          'pending_verification': '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-300 text-[10px]">â³ Pending</span>',
-          'rejected': '<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 text-[10px]">âœ• Rejected</span>'
+          'verified': '<span class="px-2 py-0.5 rounded-full bg-emerald-50 text-emerald-700 font-bold border border-emerald-200 text-[10px]">✓ Paid</span>',
+          'pending_verification': '<span class="px-2 py-0.5 rounded-full bg-amber-50 text-amber-800 font-bold border border-amber-300 text-[10px]">⏳ Pending</span>',
+          'rejected': '<span class="px-2 py-0.5 rounded-full bg-rose-50 text-rose-700 font-bold border border-rose-200 text-[10px]">✕ Rejected</span>'
         };
 
         return `
@@ -1933,23 +1933,23 @@
             <td class="p-3.5 text-brand-muted">${dateStr}</td>
             <td class="p-3.5">
               <strong class="text-brand-ink">${p.childName}</strong>
-              <div class="text-[10px] text-brand-muted">${p.studentId} â€¢ ${p.parentName}</div>
+              <div class="text-[10px] text-brand-muted">${p.studentId} • ${p.parentName}</div>
             </td>
             <td class="p-3.5 text-brand-muted">${p.courseName}</td>
-            <td class="p-3.5 font-extrabold text-brand-ochre">â‚¹${p.amount}</td>
+            <td class="p-3.5 font-extrabold text-brand-ochre">₹${p.amount}</td>
             <td class="p-3.5 font-mono text-[11px] text-slate-700">${p.utrNumber}</td>
             <td class="p-3.5">${statusBadges[p.status] || p.status}</td>
-            <td class="p-3.5 font-mono font-bold text-brand-ink">${p.receiptNumber || 'â€”'}</td>
+            <td class="p-3.5 font-mono font-bold text-brand-ink">${p.receiptNumber || '—'}</td>
             <td class="p-3.5 text-right">
               ${p.receiptNumber ? `
                 <a href="${VEDIQ_BACKEND_URL}/api/receipt?receipt=${p.receiptNumber}" target="_blank" class="px-2.5 py-1 rounded-lg border border-brand-ochre/40 bg-amber-50 hover:bg-amber-100 text-brand-ochre font-bold text-[11px] transition shadow-2xs">
-                  ðŸ“„ Receipt
+                  📄 Receipt
                 </a>
               ` : (p.status === 'pending_verification' ? `
                 <button type="button" onclick="adminVerifyPayment('${p.paymentId}')" class="px-2.5 py-1 rounded-lg bg-emerald-600 text-white font-bold text-[11px]">
                   Verify
                 </button>
-              ` : 'â€”')}
+              ` : '—')}
             </td>
           </tr>
         `;
@@ -1982,7 +1982,7 @@
 
         const data = await resp.json().catch(() => ({}));
         if (resp.ok && data.success) {
-          alert(`ðŸŽ‰ Payment verified successfully!\n\nOfficial Receipt: ${data.payment.receiptNumber}\nConfirmation email and receipt queued for parent.`);
+          alert(`🎉 Payment verified successfully!\n\nOfficial Receipt: ${data.payment.receiptNumber}\nConfirmation email and receipt queued for parent.`);
           await loadAdminPaymentsData();
         } else {
           alert(`Verification notice: ${data.error || 'Failed'}`);
@@ -2083,7 +2083,7 @@
             notice.classList.remove('hidden');
             setTimeout(() => notice.classList.add('hidden'), 3000);
           }
-          alert("âœ“ Payment settings saved successfully! Parent screens will now reflect these updated details.");
+          alert("✓ Payment settings saved successfully! Parent screens will now reflect these updated details.");
         } else {
           alert(`Error saving: ${data.error || 'Failed'}`);
         }
