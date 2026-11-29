@@ -5282,7 +5282,7 @@
         chapter: "Chapter 1 • Foundation",
         cohort: "All Cohorts",
         duration: "14 mins",
-        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        videoUrl: "https://www.youtube.com/watch?v=FjHGZj2IjBk",
         pdfUrl: "https://drive.google.com",
         description: "Foundational steady-gaze dharana practice to eliminate screen fatigue, activate optic stillness, and sharpen laser cognitive focus.",
         access: "enrolled",
@@ -5295,7 +5295,7 @@
         chapter: "Chapter 1 • Speed Sutras",
         cohort: "All Cohorts",
         duration: "18 mins",
-        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        videoUrl: "https://www.youtube.com/watch?v=grnP3mduZkM",
         pdfUrl: "https://drive.google.com",
         description: "Ancient Vedic sutra for solving massive 3-digit and 4-digit arithmetic products 5x faster in pure mental memory without pen-and-paper.",
         access: "enrolled",
@@ -5308,7 +5308,7 @@
         chapter: "Chapter 1 • Cognitive Science",
         cohort: "All Cohorts",
         duration: "16 mins",
-        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        videoUrl: "https://www.youtube.com/watch?v=gSmsB07W9lM",
         pdfUrl: "https://drive.google.com",
         description: "Explore the neurobiology of the human brain, mitochondrial energy, and how conscious breathing improves oxygen delivery to cortex cells.",
         access: "enrolled",
@@ -5321,9 +5321,22 @@
         chapter: "Chapter 1 • Breath Mastery",
         cohort: "All Cohorts",
         duration: "12 mins",
-        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        videoUrl: "https://www.youtube.com/watch?v=8VwufJrUhic",
         pdfUrl: "https://drive.google.com",
         description: "Alternate nostril rhythmic breathing to rebalance the sympathetic and parasympathetic nervous systems prior to evening study sessions.",
+        access: "enrolled",
+        published: true
+      },
+      {
+        id: "LES-105",
+        title: "Neuro-Dopamine Composure Test (Never Give Up)",
+        subject: "Bonus Mastery",
+        chapter: "Bonus • Composure Easter Egg",
+        cohort: "All Cohorts",
+        duration: "3 mins",
+        videoUrl: "https://www.youtube.com/watch?v=dQw4w9WgXcQ",
+        pdfUrl: "https://drive.google.com",
+        description: "Special cognitive composure drill! Practice maintaining unwavering focus and a cheerful smile when unexpected music arrives. Never gonna give up your focus!",
         access: "enrolled",
         published: true
       }
@@ -5337,7 +5350,13 @@
         const stored = localStorage.getItem('vediq_curriculum_db');
         if (stored) {
           const parsed = JSON.parse(stored);
-          if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            if (parsed.length <= 4 && parsed[0].videoUrl && parsed[0].videoUrl.includes('dQw4w9WgXcQ')) {
+              localStorage.setItem('vediq_curriculum_db', JSON.stringify(DEFAULT_STUDENT_CURRICULUM));
+              return DEFAULT_STUDENT_CURRICULUM;
+            }
+            return parsed;
+          }
         }
       } catch (e) {
         console.warn("Curriculum DB read error:", e);
