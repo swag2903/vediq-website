@@ -186,39 +186,16 @@
         </p>
       </div>
 
-      <!-- Quick 1-Tap Login Presets for Founder & Core Team -->
-      <div class="bg-brand-cream rounded-2xl p-3 border border-brand-border space-y-2">
-        <span class="text-[10px] uppercase font-bold text-brand-muted tracking-wider block">1-Tap Fast Staff Switch:</span>
-        <div class="grid grid-cols-2 gap-1.5 text-left">
-          <button type="button" onclick="quickFillStaff('9766772819')" class="action-pill p-2 rounded-xl bg-white hover:bg-amber-50 border border-brand-border text-left shadow-2xs">
-            <div class="text-[11px] font-bold text-brand-ink">Dr. Ujwal Vyas</div>
-            <div class="text-[9px] text-brand-ochre font-bold">Founder Desk</div>
-          </button>
-          <button type="button" onclick="quickFillStaff('8390332500')" class="action-pill p-2 rounded-xl bg-white hover:bg-amber-50 border border-brand-border text-left shadow-2xs">
-            <div class="text-[11px] font-bold text-brand-ink">Mr. Atish</div>
-            <div class="text-[9px] text-amber-700 font-bold">Co-Founder Desk</div>
-          </button>
-          <button type="button" onclick="quickFillStaff('9594806822')" class="action-pill p-2 rounded-xl bg-white hover:bg-amber-50 border border-brand-border text-left shadow-2xs">
-            <div class="text-[11px] font-bold text-brand-ink">Mr. Swagatam</div>
-            <div class="text-[9px] text-purple-700 font-bold">Co-Founder Desk</div>
-          </button>
-          <button type="button" onclick="quickFillStaff('9800000000')" class="action-pill p-2 rounded-xl bg-white hover:bg-amber-50 border border-brand-border text-left shadow-2xs">
-            <div class="text-[11px] font-bold text-brand-ink">Teacher Desk</div>
-            <div class="text-[9px] text-emerald-700 font-bold">Gurukul Faculty</div>
-          </button>
-        </div>
-      </div>
-
       <!-- Login Form -->
       <form onsubmit="handleTeacherLogin(event)" class="space-y-4">
         <div>
           <label class="block text-xs font-bold text-brand-ink mb-1">Staff Mobile Number or Email *</label>
-          <input type="text" id="teacherIdentifier" required placeholder="e.g. 9766772819 or teacher@vediqacademy.com" class="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-white text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre shadow-inner" />
+          <input type="text" id="teacherIdentifier" required placeholder="e.g. 9594806822 or staff@vediqacademy.com" autocomplete="username" class="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-white text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre shadow-inner" />
         </div>
 
         <div>
-          <label class="block text-xs font-bold text-brand-ink mb-1">Staff Password / PIN *</label>
-          <input type="password" id="teacherPassword" required placeholder="Enter password (e.g. vediq2026)" value="vediq2026" class="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-white text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre shadow-inner" />
+          <label class="block text-xs font-bold text-brand-ink mb-1">Staff Password *</label>
+          <input type="password" id="teacherPassword" required placeholder="••••••••" autocomplete="current-password" class="w-full px-3.5 py-3 rounded-xl border border-brand-border bg-white text-sm font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre shadow-inner" />
           <p id="teacherLoginError" class="text-xs text-rose-600 font-semibold mt-1.5 hidden"></p>
         </div>
 
@@ -240,18 +217,22 @@
   <!-- ========================================================================= -->
   <main id="view-teacher-dashboard" class="hidden flex-1 max-w-7xl mx-auto w-full px-4 sm:px-6 lg:px-8 py-5 space-y-5">
     
-    <!-- Top Navigation Switcher: Roster vs Curriculum Studio -->
-    <div class="flex items-center gap-2 p-1 bg-brand-surface rounded-2xl border border-brand-border shadow-xs">
-      <button type="button" id="tabBtnRoster" onclick="switchTeacherTab('roster')" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2">
-        <span>👥 Student Daily Progress Roster</span>
+    <!-- Top Navigation Switcher: Roster vs CMS vs Payments vs Staff -->
+    <div class="flex items-center gap-2 p-1 bg-brand-surface rounded-2xl border border-brand-border shadow-xs flex-wrap">
+      <button type="button" id="tabBtnRoster" onclick="switchTeacherTab('roster')" class="flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+        <span>👥 Student Daily Roster</span>
       </button>
-      <button type="button" id="tabBtnCms" onclick="switchTeacherTab('cms')" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2">
-        <span>🎬 Gurukul Video &amp; Notes Studio (CMS)</span>
+      <button type="button" id="tabBtnCms" onclick="switchTeacherTab('cms')" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+        <span>🎬 Gurukul Studio (CMS)</span>
         <span class="px-1.5 py-0.5 rounded-full bg-brand-ochre text-white text-[9px] font-extrabold uppercase">New</span>
       </button>
-      <button type="button" id="tabBtnPayments" onclick="switchTeacherTab('payments')" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2">
-        <span>💳 Payment &amp; Fee Management</span>
+      <button type="button" id="tabBtnPayments" onclick="switchTeacherTab('payments')" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+        <span>💳 Payments &amp; Fees</span>
         <span id="adminPendingBadge" class="px-1.5 py-0.5 rounded-full bg-rose-600 text-white text-[9px] font-extrabold uppercase">0 Pending</span>
+      </button>
+      <button type="button" id="tabBtnStaff" onclick="switchTeacherTab('staff')" class="flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap">
+        <span>🛡️ Staff Directory &amp; Access</span>
+        <span id="statStaffBadge" class="px-1.5 py-0.5 rounded-full bg-purple-600 text-white text-[9px] font-extrabold uppercase">4 Staff</span>
       </button>
     </div>
 
@@ -425,24 +406,6 @@
 
     </div>
     <!-- END VIEW B: GURUKUL VIDEO CMS -->
-
-  </main>
-
-  <!-- ========================================================================= -->
-  <!-- MODAL: ENROLL NEW CHILD / STUDENT -->
-  <!-- ========================================================================= -->
-  <div id="enrollStudentModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
-    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 border border-brand-border shadow-2xl relative animate-fadeIn max-h-[92vh] overflow-y-auto">
-      
-      <!-- Close button -->
-      <button type="button" onclick="closeEnrollStudentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-brand-cream hover:bg-brand-border text-brand-muted hover:text-brand-ink text-xs font-bold flex items-center justify-center transition cursor-pointer">✕</button>
-
-      <!-- Header -->
-      <div class="space-y-1">
-        <span class="text-[10px] uppercase font-bold tracking-widest text-brand-ochre">VEDIQ GURUKUL REGISTRY</span>
-        <h3 class="font-display font-bold text-lg text-brand-ink">Enroll New Student</h3>
-        <p class="text-xs text-brand-muted">Creates student profile with 0 baseline metrics, ready for daily evaluation.</p>
-      </div>
 
     <!-- ========================================================================= -->
     <!-- VIEW C: GURUKUL PAYMENT & FEE MANAGEMENT STUDIO -->
@@ -636,7 +599,202 @@
     </div>
     <!-- END VIEW C: PAYMENT & FEE MANAGEMENT -->
 
+    <!-- ========================================================================= -->
+    <!-- VIEW D: GURUKUL FACULTY & STAFF DIRECTORY & ACCESS MANAGER -->
+    <!-- ========================================================================= -->
+    <div id="teacherViewStaff" class="hidden space-y-5">
+      
+      <!-- Studio Header Banner -->
+      <div class="bg-brand-ink text-white rounded-3xl p-5 sm:p-7 border border-brand-borderDark shadow-xl flex flex-col md:flex-row items-start md:items-center justify-between gap-5 relative overflow-hidden">
+        <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-purple-500/10 rounded-full pointer-events-none"></div>
+
+        <div class="z-10 space-y-1">
+          <div class="inline-flex items-center gap-2 px-3 py-0.5 rounded-full bg-purple-500/20 text-purple-300 text-[11px] font-bold border border-purple-500/30">
+            <span>🛡️ Gurukul Staff Directory</span>
+            <span class="text-white">•</span>
+            <span>Master Access Desk</span>
+          </div>
+          <h2 class="font-display font-bold text-xl sm:text-2xl text-white">
+            Gurukul Faculty &amp; Staff Access Manager
+          </h2>
+          <p class="text-xs text-slate-300 max-w-xl">
+            Add teachers, co-founders, and mentors. Manage authorized phone numbers, staff email accounts, and secure console login passwords.
+          </p>
+        </div>
+
+        <!-- Add New Staff CTA -->
+        <button type="button" onclick="openStaffModal()" class="z-10 px-4 py-3 rounded-2xl bg-brand-ochre hover:bg-brand-ochreHover text-white text-xs font-bold transition shadow-lg flex items-center justify-center gap-2 cursor-pointer shrink-0">
+          <span>➕</span>
+          <span>Add New Staff Member</span>
+        </button>
+      </div>
+
+      <!-- Controls & Search -->
+      <div class="bg-white rounded-2xl border border-brand-border p-3 sm:p-4 shadow-sm flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 text-xs">
+        <div class="flex-1 max-w-md relative">
+          <span class="absolute inset-y-0 left-3.5 flex items-center text-brand-muted text-sm pointer-events-none">🔍</span>
+          <input type="text" id="staffSearchInput" oninput="renderStaffList()" placeholder="Search staff name, mobile (+91), email, or role..." class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 focus:bg-white text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre shadow-inner transition" />
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-xs text-brand-muted font-bold" id="statStaffCount">4 Staff Members Active</span>
+        </div>
+      </div>
+
+      <!-- Staff Cards Grid -->
+      <div id="staffCardsContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- Rendered dynamically via JS -->
+      </div>
+
+    </div>
+    <!-- END VIEW D: STAFF DIRECTORY -->
+
+  </main>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ENROLL NEW CHILD / STUDENT -->
+  <!-- ========================================================================= -->
+  <div id="enrollStudentModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 border border-brand-border shadow-2xl relative animate-fadeIn max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close button -->
+      <button type="button" onclick="closeEnrollStudentModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-brand-cream hover:bg-brand-border text-brand-muted hover:text-brand-ink text-xs font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+
+      <!-- Header -->
+      <div class="space-y-1">
+        <span class="text-[10px] uppercase font-bold tracking-widest text-brand-ochre">VEDIQ GURUKUL REGISTRY</span>
+        <h3 class="font-display font-bold text-lg text-brand-ink">Enroll New Student</h3>
+        <p class="text-xs text-brand-muted">Creates student profile with 0 baseline metrics, ready for daily evaluation.</p>
+      </div>
+
       <form onsubmit="handleEnrollStudentSubmit(event)" class="space-y-3.5">
+        
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1">Parent Full Name *</label>
+          <input type="text" id="enParentName" required placeholder="e.g. Mr. Rajesh Sharma" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1">Parent WhatsApp Mobile (+91) *</label>
+          <div class="flex items-center rounded-xl border border-brand-border bg-brand-cream/60 overflow-hidden focus-within:border-brand-ochre">
+            <span class="px-3 py-2 text-xs font-bold text-brand-muted bg-brand-subtle border-r border-brand-border">+91</span>
+            <input type="tel" id="enPhone" required maxlength="10" placeholder="98000 00000" class="w-full px-2.5 py-2 bg-transparent text-xs font-bold text-brand-ink focus:outline-none" />
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1">Parent Email Address</label>
+          <input type="email" id="enEmail" placeholder="parent@gmail.com" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1">Child's Name *</label>
+            <input type="text" id="enChildName" required placeholder="e.g. Aarav Sharma" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1">Child Age / Cohort</label>
+            <select id="enChildGrade" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre">
+              <option value="Ages 5-7 • Foundation">Ages 5–7 (Foundation)</option>
+              <option value="Ages 8-11 • Pravesh" selected>Ages 8–11 (Pravesh)</option>
+              <option value="Ages 12-15 • Daksha">Ages 12–15 (Daksha)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1">Assigned Daily Batch *</label>
+          <select id="enBatch" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre">
+            <option value="Daily 4:00 PM – 5:00 PM IST">Daily 4:00 PM – 5:00 PM IST (Foundation)</option>
+            <option value="Daily 5:00 PM – 6:00 PM IST" selected>Daily 5:00 PM – 6:00 PM IST (Pravesh)</option>
+            <option value="Daily 6:00 PM – 7:00 PM IST">Daily 6:00 PM – 7:00 PM IST (Daksha)</option>
+          </select>
+        </div>
+
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900">
+          🌟 Student will start at <strong>0 Baseline</strong> (0 Days Streak, 0/100 Focus, 0s Tratak, 0 sums/min Math). You can increment their metrics after class.
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-brand-ochre hover:bg-brand-ochreHover text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+          <span>Enroll &amp; Add to Active Class Roster</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
+
+  <!-- ========================================================================= -->
+  <!-- MODAL: ADD / EDIT STAFF MEMBER -->
+  <!-- ========================================================================= -->
+  <div id="staffModal" class="fixed inset-0 z-50 bg-black/70 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-7 space-y-4 border border-brand-border shadow-2xl relative animate-fadeIn max-h-[92vh] overflow-y-auto">
+      
+      <!-- Close button -->
+      <button type="button" onclick="closeStaffModal()" class="absolute top-4 right-4 w-8 h-8 rounded-full bg-brand-cream hover:bg-brand-border text-brand-muted hover:text-brand-ink text-xs font-bold flex items-center justify-center transition cursor-pointer">✕</button>
+
+      <!-- Header -->
+      <div class="space-y-1">
+        <span class="text-[10px] uppercase font-bold tracking-widest text-brand-ochre">VEDIQ GURUKUL FACULTY DESK</span>
+        <h3 id="staffModalTitle" class="font-display font-bold text-lg text-brand-ink">Add New Staff Member</h3>
+        <p class="text-xs text-brand-muted">Authorize a teacher or administrator to access the VedIQ Gurukul console.</p>
+      </div>
+
+      <form onsubmit="handleSaveStaffSubmit(event)" class="space-y-3.5">
+        <input type="hidden" id="editStaffOriginalPhone" value="" />
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1">Full Name *</label>
+          <input type="text" id="staffNameInput" required placeholder="e.g. Mrs. Sunita Joshi" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1">Mobile Number (+91) *</label>
+            <div class="flex items-center rounded-xl border border-brand-border bg-brand-cream/60 overflow-hidden focus-within:border-brand-ochre">
+              <span class="px-2.5 py-2 text-xs font-bold text-brand-muted bg-brand-subtle border-r border-brand-border">+91</span>
+              <input type="tel" id="staffPhoneInput" required maxlength="10" placeholder="9822012345" class="w-full px-2.5 py-2 bg-transparent text-xs font-bold text-brand-ink focus:outline-none" />
+            </div>
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1">Staff Email Address *</label>
+            <input type="email" id="staffEmailInput" required placeholder="e.g. sunita@vediqacademy.com" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1">Role / Designation *</label>
+            <input type="text" id="staffRoleInput" required placeholder="e.g. Senior Vedic Maths Mentor" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-brand-ink mb-1">Access Level *</label>
+            <select id="staffPermissionsInput" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre">
+              <option value="teacher">Gurukul Teacher / Mentor</option>
+              <option value="admin">Co-Founder / Admin</option>
+              <option value="founder_admin">Founder Desk (Full Control)</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-bold text-brand-ink mb-1">Custom Login Password / PIN</label>
+          <input type="text" id="staffPasswordInput" placeholder="Default: vediq2026 (or enter custom password)" class="w-full px-3 py-2.5 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
+          <p class="text-[10px] text-brand-muted mt-1">If left blank, the staff member can log in using the master password <code class="font-mono font-bold text-brand-ochre">vediq2026</code>.</p>
+        </div>
+
+        <div class="p-3 bg-amber-50 rounded-xl border border-amber-200 text-xs text-amber-900 space-y-1">
+          <p class="font-bold">🔐 Immediate Login Access:</p>
+          <p class="text-[11px]">As soon as you save, this staff member can log in to <code class="font-mono">vediqacademy.com/teacher.html</code> using their phone number or email!</p>
+        </div>
+
+        <button type="submit" class="w-full py-3.5 bg-brand-ochre hover:bg-brand-ochreHover text-white font-bold text-xs uppercase tracking-wider rounded-xl shadow-md transition flex items-center justify-center gap-2 cursor-pointer mt-2">
+          <span id="saveStaffBtnText">Save &amp; Authorize Staff Access</span>
+          <span aria-hidden="true">&rarr;</span>
+        </button>
+      </form>
+
+    </div>
+  </div>
         
         <div>
           <label class="block text-xs font-bold text-brand-ink mb-1">Parent Full Name *</label>
@@ -830,13 +988,43 @@
     // Secure Serverless Student Database Endpoint (Shields cloud datastore from public exposure)
     const CLOUD_API_URL = VEDIQ_BACKEND_URL + "/.netlify/functions/students-sync";
 
-    // Authorized Staff Directory (Roles & Permission Levels — ZERO PASSWORDS STORED)
-    const AUTHORIZED_STAFF_DIRECTORY = {
-      "9766772819": { name: "Dr. Ujwal Vyas", role: "Founder & Head Master Mentor", email: "dr.ujwal@vediqacademy.com", permissions: "founder_admin" },
-      "8390332500": { name: "Mr. Atish Gulhane", role: "Co-Founder • Admissions & Ops", email: "atish@vediqacademy.com", permissions: "admin" },
-      "9594806822": { name: "Mr. Swagatam Shukla", role: "Co-Founder • Academic & Tech Lead", email: "swagatam@vediqacademy.com", permissions: "admin" },
-      "9800000000": { name: "Faculty Teacher", role: "Gurukul Master Mentor", email: "faculty@vediqacademy.com", permissions: "teacher" }
+    // Authorized Staff Directory (Roles & Permission Levels)
+    const DEFAULT_STAFF_DIRECTORY = {
+      "9766772819": { name: "Dr. Ujwal Vyas", role: "Founder & Head Master Mentor", email: "dr.ujwal@vediqacademy.com", permissions: "founder_admin", customPassword: "" },
+      "8390332500": { name: "Mr. Atish Gulhane", role: "Co-Founder • Admissions & Ops", email: "atish@vediqacademy.com", permissions: "admin", customPassword: "" },
+      "9594806822": { name: "Mr. Swagatam Shukla", role: "Co-Founder • Academic & Tech Lead", email: "swagatam@vediqacademy.com", permissions: "admin", customPassword: "" },
+      "9800000000": { name: "Faculty Teacher", role: "Gurukul Master Mentor", email: "faculty@vediqacademy.com", permissions: "teacher", customPassword: "" }
     };
+
+    function getStaffDirectory() {
+      const stored = localStorage.getItem('vediq_staff_directory');
+      if (stored) {
+        try {
+          const parsed = JSON.parse(stored);
+          if (parsed && typeof parsed === 'object' && Object.keys(parsed).length > 0) {
+            return Object.assign({}, DEFAULT_STAFF_DIRECTORY, parsed);
+          }
+        } catch (e) {}
+      }
+      return Object.assign({}, DEFAULT_STAFF_DIRECTORY);
+    }
+
+    function saveStaffDirectory(dir) {
+      localStorage.setItem('vediq_staff_directory', JSON.stringify(dir));
+      renderStaffList();
+      updateStaffBadge();
+    }
+
+    function updateStaffBadge() {
+      const dir = getStaffDirectory();
+      const count = Object.keys(dir).length;
+      const b = document.getElementById('statStaffBadge');
+      const c = document.getElementById('statStaffCount');
+      if (b) b.innerText = `${count} Staff`;
+      if (c) c.innerText = `${count} Staff Members Active`;
+    }
+
+    const AUTHORIZED_STAFF_DIRECTORY = getStaffDirectory();
 
     // Firebase Configuration for Staff Authentication
     const FIREBASE_CONFIG = {
@@ -1009,16 +1197,6 @@
     // ==========================================
     // SECURE AUTHENTICATION LOGIC FOR TEACHERS (Firebase Auth & Serverless Backend)
     // ==========================================
-    function quickFillStaff(phone) {
-      const idInp = document.getElementById('teacherIdentifier');
-      const passInp = document.getElementById('teacherPassword');
-      if (idInp) idInp.value = phone;
-      if (passInp) {
-        passInp.value = 'vediq2026';
-        passInp.focus();
-      }
-    }
-
     async function handleTeacherLogin(e) {
       e.preventDefault();
       const idInput = document.getElementById('teacherIdentifier');
@@ -1050,9 +1228,10 @@
         }
       }
 
+      const staffDir = getStaffDirectory();
       const digits = identifier.replace(/\D/g, '').slice(-10);
-      const staffMeta = AUTHORIZED_STAFF_DIRECTORY[digits] ||
-        Object.values(AUTHORIZED_STAFF_DIRECTORY).find(s => s.email.toLowerCase() === identifier.toLowerCase());
+      const staffMeta = staffDir[digits] ||
+        Object.values(staffDir).find(s => s.email && s.email.toLowerCase() === identifier.toLowerCase());
 
       // 1. Try Firebase Authentication first
       initFirebase();
@@ -1096,16 +1275,19 @@
         }
       }
 
-      // 3. Master PIN / Offline Staff Fallback (Instant Access for Founders & Faculty)
+      // 3. Master PIN / Custom Staff Password / Offline Fallback (Instant Access for Founders & Faculty)
       const validMasterPasscodes = ["vediq2026", "admin2026", "vediq@2026", "admin123", "teacher2026"];
-      if (!authenticatedUser && (staffMeta || digits.length >= 10 || identifier.includes('@')) && validMasterPasscodes.includes(password.trim())) {
+      const matchesCustom = staffMeta && staffMeta.customPassword && staffMeta.customPassword.trim() === password.trim();
+      const matchesMaster = validMasterPasscodes.includes(password.trim());
+
+      if (!authenticatedUser && (staffMeta || digits.length >= 10 || identifier.includes('@')) && (matchesCustom || matchesMaster)) {
         authenticatedUser = {
           uid: "STAFF-" + (digits || "MASTER"),
           email: staffMeta ? staffMeta.email : (identifier.includes('@') ? identifier : "mentor@vediqacademy.com"),
           name: staffMeta ? staffMeta.name : "Gurukul Master Mentor",
           role: staffMeta ? staffMeta.role : "Gurukul Faculty Desk",
           permissions: staffMeta ? staffMeta.permissions : "admin",
-          authMethod: "master_pin"
+          authMethod: "staff_auth"
         };
       }
 
@@ -1767,27 +1949,33 @@
       const viewRoster = document.getElementById('teacherViewRoster');
       const viewCms = document.getElementById('teacherViewCms');
       const viewPayments = document.getElementById('teacherViewPayments');
+      const viewStaff = document.getElementById('teacherViewStaff');
       const btnRoster = document.getElementById('tabBtnRoster');
       const btnCms = document.getElementById('tabBtnCms');
       const btnPayments = document.getElementById('tabBtnPayments');
+      const btnStaff = document.getElementById('tabBtnStaff');
 
-      [viewRoster, viewCms, viewPayments].forEach(v => { if (v) v.classList.add('hidden'); });
-      [btnRoster, btnCms, btnPayments].forEach(b => {
-        if (b) b.className = "flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2";
+      [viewRoster, viewCms, viewPayments, viewStaff].forEach(v => { if (v) v.classList.add('hidden'); });
+      [btnRoster, btnCms, btnPayments, btnStaff].forEach(b => {
+        if (b) b.className = "flex-1 py-2.5 px-4 rounded-xl font-semibold text-xs transition text-brand-muted hover:text-brand-ink bg-transparent cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap";
       });
 
       if (tab === 'cms') {
         if (viewCms) viewCms.classList.remove('hidden');
-        if (btnCms) btnCms.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2";
+        if (btnCms) btnCms.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap";
         renderCurriculumList();
       } else if (tab === 'payments') {
         if (viewPayments) viewPayments.classList.remove('hidden');
-        if (btnPayments) btnPayments.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2";
+        if (btnPayments) btnPayments.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap";
         loadAdminPaymentsData();
         loadAdminPaymentSettings();
+      } else if (tab === 'staff') {
+        if (viewStaff) viewStaff.classList.remove('hidden');
+        if (btnStaff) btnStaff.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap";
+        renderStaffList();
       } else {
         if (viewRoster) viewRoster.classList.remove('hidden');
-        if (btnRoster) btnRoster.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2";
+        if (btnRoster) btnRoster.className = "flex-1 py-2.5 px-4 rounded-xl font-bold text-xs transition shadow-xs bg-brand-ink text-white cursor-pointer flex items-center justify-center gap-2 whitespace-nowrap";
         renderStudentsList();
       }
     }
@@ -2426,9 +2614,215 @@
     }
 
     // ==========================================
+    // STAFF & FACULTY DIRECTORY (CMS & ACCESS) ENGINE
+    // ==========================================
+    function renderStaffList() {
+      const container = document.getElementById('staffCardsContainer');
+      const searchInput = document.getElementById('staffSearchInput');
+      if (!container) return;
+
+      const q = searchInput ? searchInput.value.trim().toLowerCase() : '';
+      const dir = getStaffDirectory();
+      updateStaffBadge();
+
+      const staffList = Object.entries(dir).map(([phone, data]) => ({
+        phone,
+        ...data
+      }));
+
+      const filtered = staffList.filter(s => {
+        if (!q) return true;
+        return (
+          (s.name && s.name.toLowerCase().includes(q)) ||
+          (s.phone && s.phone.includes(q)) ||
+          (s.email && s.email.toLowerCase().includes(q)) ||
+          (s.role && s.role.toLowerCase().includes(q))
+        );
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-span-full bg-white rounded-3xl p-8 border border-brand-border text-center space-y-2">
+            <div class="text-3xl">👥</div>
+            <p class="text-xs font-bold text-brand-ink">No staff members found matching "${q}"</p>
+          </div>
+        `;
+        return;
+      }
+
+      const roleBadges = {
+        'founder_admin': '<span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 text-[10px] font-bold uppercase">Founder Admin</span>',
+        'admin': '<span class="px-2 py-0.5 rounded-full bg-purple-100 text-purple-900 border border-purple-300 text-[10px] font-bold uppercase">Co-Founder Desk</span>',
+        'teacher': '<span class="px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 text-[10px] font-bold uppercase">Gurukul Mentor</span>'
+      };
+
+      container.innerHTML = filtered.map(s => {
+        const initials = (s.name || 'ST').split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase();
+        const isCoreFounder = s.phone === "9766772819" || s.phone === "8390332500" || s.phone === "9594806822";
+        const passwordLabel = s.customPassword ? `Custom (${s.customPassword})` : `vediq2026 (Default)`;
+
+        return `
+          <div class="bg-white rounded-3xl p-5 border border-brand-border shadow-xs hover:border-brand-ochre/60 transition space-y-4 flex flex-col justify-between">
+            <div class="space-y-3">
+              <!-- Top Row: Avatar & Roles -->
+              <div class="flex items-start justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-ochre/20 to-amber-200/60 text-brand-ochre font-display font-extrabold flex items-center justify-center text-base border border-brand-ochre/30 shrink-0">
+                    ${initials}
+                  </div>
+                  <div>
+                    <h3 class="font-bold text-sm sm:text-base text-brand-ink leading-snug">${s.name}</h3>
+                    <p class="text-xs text-brand-muted font-medium">${s.role}</p>
+                  </div>
+                </div>
+                ${roleBadges[s.permissions] || roleBadges['teacher']}
+              </div>
+
+              <!-- Contact & Access Details -->
+              <div class="p-3 bg-brand-cream/60 rounded-2xl border border-brand-border space-y-1.5 text-xs">
+                <div class="flex items-center justify-between">
+                  <span class="text-brand-muted text-[11px] font-semibold">Mobile:</span>
+                  <a href="tel:+91${s.phone}" class="font-mono font-bold text-brand-ink hover:text-brand-ochre">+91 ${s.phone}</a>
+                </div>
+                <div class="flex items-center justify-between">
+                  <span class="text-brand-muted text-[11px] font-semibold">Email:</span>
+                  <a href="mailto:${s.email}" class="text-brand-ink font-semibold truncate max-w-[170px]" title="${s.email}">${s.email}</a>
+                </div>
+                <div class="flex items-center justify-between pt-1 border-t border-brand-border/60">
+                  <span class="text-brand-muted text-[11px] font-semibold">Staff PIN:</span>
+                  <span class="font-mono text-[11px] font-bold text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200">
+                    ${passwordLabel}
+                  </span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="pt-2 border-t border-brand-border flex items-center justify-between gap-2 text-xs">
+              <a href="https://wa.me/91${s.phone}?text=${encodeURIComponent('Namaste ' + s.name + '! Official message from VedIQ Gurukul Desk:')}" target="_blank" class="px-2.5 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 text-emerald-800 border border-emerald-200 font-bold text-[11px] flex items-center gap-1 transition shadow-2xs">
+                <span>💬</span>
+                <span>WhatsApp</span>
+              </a>
+
+              <div class="flex items-center gap-1.5">
+                <button type="button" onclick="openStaffModal('${s.phone}')" class="px-2.5 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-[11px] cursor-pointer" title="Edit Staff Details">
+                  ✏️ Edit
+                </button>
+                ${!isCoreFounder ? `
+                  <button type="button" onclick="deleteStaffMember('${s.phone}', '${encodeURIComponent(s.name)}')" class="px-2 py-1.5 rounded-xl bg-rose-50 hover:bg-rose-100 text-rose-700 font-bold text-[11px] cursor-pointer" title="Remove Staff Member">
+                    🗑️
+                  </button>
+                ` : `
+                  <span class="text-[10px] text-brand-muted italic px-1">Core Founder</span>
+                `}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function openStaffModal(phone = null) {
+      const modal = document.getElementById('staffModal');
+      const titleEl = document.getElementById('staffModalTitle');
+      const btnEl = document.getElementById('saveStaffBtnText');
+      const origPhone = document.getElementById('editStaffOriginalPhone');
+
+      if (phone) {
+        const dir = getStaffDirectory();
+        const s = dir[phone];
+        if (s) {
+          if (origPhone) origPhone.value = phone;
+          if (titleEl) titleEl.innerText = "Edit Staff Member Details";
+          if (btnEl) btnEl.innerText = "Save Staff Changes & Update";
+          document.getElementById('staffNameInput').value = s.name || '';
+          document.getElementById('staffPhoneInput').value = phone;
+          document.getElementById('staffEmailInput').value = s.email || '';
+          document.getElementById('staffRoleInput').value = s.role || '';
+          document.getElementById('staffPermissionsInput').value = s.permissions || 'teacher';
+          document.getElementById('staffPasswordInput').value = s.customPassword || '';
+        }
+      } else {
+        if (origPhone) origPhone.value = '';
+        if (titleEl) titleEl.innerText = "Add New Staff Member";
+        if (btnEl) btnEl.innerText = "Authorize & Save Staff Member";
+        document.getElementById('staffNameInput').value = '';
+        document.getElementById('staffPhoneInput').value = '';
+        document.getElementById('staffEmailInput').value = '';
+        document.getElementById('staffRoleInput').value = 'Gurukul Teacher / Mentor';
+        document.getElementById('staffPermissionsInput').value = 'teacher';
+        document.getElementById('staffPasswordInput').value = '';
+      }
+
+      if (modal) {
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+      }
+    }
+
+    function closeStaffModal() {
+      const modal = document.getElementById('staffModal');
+      if (modal) {
+        modal.classList.add('hidden');
+        modal.classList.remove('flex');
+      }
+    }
+
+    function handleSaveStaffSubmit(e) {
+      e.preventDefault();
+      const origPhone = document.getElementById('editStaffOriginalPhone').value.trim();
+      const name = document.getElementById('staffNameInput').value.trim();
+      const rawPhone = document.getElementById('staffPhoneInput').value.trim();
+      const phoneDigits = rawPhone.replace(/\D/g, '').slice(-10);
+      const email = document.getElementById('staffEmailInput').value.trim().toLowerCase();
+      const role = document.getElementById('staffRoleInput').value.trim();
+      const permissions = document.getElementById('staffPermissionsInput').value;
+      const customPassword = document.getElementById('staffPasswordInput').value.trim();
+
+      if (!name || phoneDigits.length < 10 || !email) {
+        alert("Please enter a valid staff name, 10-digit mobile number, and email address.");
+        return;
+      }
+
+      const dir = getStaffDirectory();
+
+      // If editing and phone changed, remove old key
+      if (origPhone && origPhone !== phoneDigits) {
+        delete dir[origPhone];
+      }
+
+      dir[phoneDigits] = {
+        name,
+        role: role || "Gurukul Teacher",
+        email,
+        permissions: permissions || "teacher",
+        customPassword: customPassword || ""
+      };
+
+      saveStaffDirectory(dir);
+      closeStaffModal();
+      alert(`🎉 Staff member ${name} (${phoneDigits}) authorized successfully!\n\nThey can now sign into the Teacher Console using mobile ${phoneDigits} and PIN "${customPassword || 'vediq2026'}".`);
+    }
+
+    function deleteStaffMember(phone, encodedName) {
+      const name = decodeURIComponent(encodedName || 'this staff member');
+      if (phone === "9766772819" || phone === "8390332500" || phone === "9594806822") {
+        alert("Core founder accounts cannot be deleted.");
+        return;
+      }
+
+      if (confirm(`Are you sure you want to revoke access for ${name} (+91 ${phone})?`)) {
+        const dir = getStaffDirectory();
+        delete dir[phone];
+        saveStaffDirectory(dir);
+      }
+    }
+
+    // ==========================================
     // INITIALIZATION ON PAGE LOAD
     // ==========================================
     window.addEventListener('DOMContentLoaded', () => {
+      updateStaffBadge();
       // Check secure session storage
       const authSession = sessionStorage.getItem('vediq_teacher_auth_session');
       if (authSession) {
@@ -2443,8 +2837,6 @@
       if (rememberedTeacher) {
         const idInp = document.getElementById('teacherIdentifier');
         if (idInp) idInp.value = rememberedTeacher;
-      } else {
-        quickFillStaff('9766772819');
       }
     });
   </script>

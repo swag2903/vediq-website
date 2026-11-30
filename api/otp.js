@@ -508,6 +508,10 @@ const handler = async (req, res) => {
         let smsDelivered = false;
         let deliveryNotice = null;
 
+        const requestedChannel = (payload.channel || "").toLowerCase();
+        let whatsappUrl = null;
+        let whatsappDeskUrl = null;
+
         if (recipient.includes("@")) {
           const mailResult = await sendEmailOtp(recipient, code, token);
           if (mailResult.success) {
@@ -517,12 +521,18 @@ const handler = async (req, res) => {
             console.warn("Email delivery note:", mailResult.error);
           }
         } else {
-          // 2. Mobile SMS OTP
+          // 2. Mobile WhatsApp & SMS OTP
           const phoneDigits = recipient.replace(/\D/g, '').slice(-10);
           if (phoneDigits.length !== 10) {
             return res.status(400).json({ success: false, error: "Invalid 10-digit mobile number. Please enter a valid Indian number." });
           }
 
+          // Build official WhatsApp direct link for parent
+          const waText = `*VedIQ Academy Gurukul Verification Code:*\n\nYour 6-digit login OTP is: *${code}*\n\nValid for 2 minutes. Enter this code to access your child's Gurukul dashboard.\n\nDirect 1-Click Login: https://vediqacademy.com/parent.html?otp=${code}`;
+          whatsappUrl = `https://wa.me/91${phoneDigits}?text=${encodeURIComponent(waText)}`;
+          whatsappDeskUrl = `https://wa.me/918390332500?text=${encodeURIComponent(`Namaste VedIQ Academy! My mobile number is ${phoneDigits}. Please confirm my login OTP code: ${code}`)}`;
+
+          // Attempt carrier SMS dispatch
           const smsResult = await sendSmsViaProvider(phoneDigits, code);
           if (smsResult.success) {
             smsDelivered = true;
@@ -532,7 +542,7 @@ const handler = async (req, res) => {
           }
         }
 
-        const isDelivered = emailDelivered || smsDelivered;
+        const isDelivered = emailDelivered || smsDelivered || !!whatsappUrl;
 
         return res.status(200).json({
           success: true,
@@ -540,9 +550,11 @@ const handler = async (req, res) => {
           expiresAt: expiresAt,
           ttl: OTP_TTL_SECONDS,
           cooldown: COOLDOWN_SECONDS,
-          provider: recipient.includes("@") ? "Email" : "Mobile SMS",
+          provider: requestedChannel === "whatsapp" ? "WhatsApp" : (recipient.includes("@") ? "Email" : "Mobile SMS"),
           delivered: isDelivered,
-          deliveryNotice: deliveryNotice || undefined
+          deliveryNotice: deliveryNotice || undefined,
+          whatsappUrl: whatsappUrl,
+          whatsappDeskUrl: whatsappDeskUrl
         });
       }
 
