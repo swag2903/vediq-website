@@ -9,6 +9,29 @@ const crypto = require("crypto");
 const OTP_SECRET = process.env.OTP_SECRET || process.env.SESSION_SECRET || "vediq-gurukul-otp-secret-key-2026-secure-production";
 
 let studentRecords = [
+      {
+        parentId: "PAR-103",
+        parentName: "Mrs. Leena Nirban",
+        phone: "9800000003",
+        email: "nirbanaleena@gmail.com",
+        activeChildIndex: 0,
+        children: [
+          {
+            childId: "VED-2026-103",
+            childName: "Leena's Child",
+            childGrade: "Ages 8-11 • Pravesh",
+            batch: "Daily 5:00 PM – 6:00 PM IST",
+            focusScore: "85",
+            streak: "7",
+            habits: [true, true, true, false],
+            tratakGaze: "2m 45s",
+            mathVelocity: "18 sums/min",
+            cognitiveGrade: "Grade A",
+            mentorNotes: "Welcome Mrs. Leena Nirban! Daily cognitive evaluations will update here after each live class."
+          }
+        ]
+      },
+
   {
     parentId: "PAR-101",
     parentName: "Mr. Rajesh Sharma",

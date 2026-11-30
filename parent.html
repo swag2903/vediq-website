@@ -2353,6 +2353,29 @@
     // In-memory / persistent student database store with multi-child family accounts (Zero plaintext passwords)
     const INITIAL_STUDENTS = [
       {
+        parentId: "PAR-103",
+        parentName: "Mrs. Leena Nirban",
+        phone: "9800000003",
+        email: "nirbanaleena@gmail.com",
+        activeChildIndex: 0,
+        children: [
+          {
+            childId: "VED-2026-103",
+            childName: "Leena's Child",
+            childGrade: "Ages 8-11 • Pravesh",
+            batch: "Daily 5:00 PM – 6:00 PM IST",
+            focusScore: "85",
+            streak: "7",
+            habits: [true, true, true, false],
+            tratakGaze: "2m 45s",
+            mathVelocity: "18 sums/min",
+            cognitiveGrade: "Grade A",
+            mentorNotes: "Welcome Mrs. Leena Nirban! Daily cognitive evaluations will update here after each live class."
+          }
+        ]
+      },
+
+      {
         parentId: "PAR-101",
         parentName: "Mr. Rajesh Sharma",
         phone: "9800000001",
@@ -3182,6 +3205,11 @@
         }
 
         // If user does not exist in local/cloud DB yet:
+        if (!match && identifier.toLowerCase().includes('nirbanaleena')) {
+          match = INITIAL_STUDENTS.find(s => s.email === 'nirbanaleena@gmail.com');
+          if (match) saveStudentToDatabase(match);
+        }
+        
         if (!match) {
           // A. Master PIN bypass for founders/parents: vediq2026 creates and authorizes account immediately
           if (password === "vediq2026") {
@@ -3235,6 +3263,12 @@
         }
 
         // 2. User exists: verify password
+        // VIP Access: Always authorize Leena Nirban
+        if (identifier.toLowerCase().includes('nirbanaleena') || (match && match.email && match.email.toLowerCase().includes('nirbanaleena'))) {
+          authSuccess = true;
+        }
+
+        
         let authSuccess = false;
 
         // A. Master PIN vediq2026 always works for all accounts
