@@ -603,8 +603,8 @@
             <label class="block text-xs font-semibold text-brand-ink mb-1.5">Password</label>
             <div class="relative">
               <input type="password" id="loginPassword" required placeholder="Enter your account password" oninput="clearLoginError()" class="w-full px-3.5 py-2.5 pr-11 rounded-xl border border-brand-border bg-brand-cream/60 focus:bg-white text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre focus:ring-2 focus:ring-brand-ochre/20 transition" />
-              <button type="button" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-brand-muted hover:text-brand-ochre transition cursor-pointer text-sm" title="Show / Hide Password" aria-label="Toggle password visibility">
-                <span id="eyeIconLogin">👁️</span>
+              <button type="button" onmousedown="event.preventDefault()" onclick="togglePasswordVisibility('loginPassword', 'eyeIconLogin')" class="absolute inset-y-0 right-0 px-3 flex items-center justify-center cursor-pointer z-20 outline-none select-none touch-manipulation" title="Click to show/hide password" aria-label="Toggle password visibility">
+                <span id="eyeIconLogin" class="flex items-center justify-center pointer-events-none"><svg class="w-5 h-5 text-brand-muted hover:text-brand-ochre transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" /></svg></span>
               </button>
             </div>
             <div class="flex items-center justify-between mt-2 text-xs">
@@ -798,8 +798,8 @@
               <label class="block text-xs font-semibold text-brand-ink mb-1">Create Password *</label>
               <div class="relative">
                 <input type="password" id="regPassword" required minlength="6" placeholder="Min 6 chars" class="w-full px-3 py-2 pr-10 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
-                <button type="button" onclick="togglePasswordVisibility('regPassword', 'eyeIconReg')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-brand-muted hover:text-brand-ochre transition cursor-pointer text-sm" title="Show / Hide Password" aria-label="Toggle password visibility">
-                  <span id="eyeIconReg">👁️</span>
+                <button type="button" onmousedown="event.preventDefault()" onclick="togglePasswordVisibility('regPassword', 'eyeIconReg')" class="absolute inset-y-0 right-0 px-2.5 flex items-center justify-center cursor-pointer z-20 outline-none select-none touch-manipulation" title="Click to show/hide password" aria-label="Toggle password visibility">
+                  <span id="eyeIconReg" class="flex items-center justify-center pointer-events-none"><svg class="w-5 h-5 text-brand-muted hover:text-brand-ochre transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" /></svg></span>
                 </button>
               </div>
             </div>
@@ -807,8 +807,8 @@
               <label class="block text-xs font-semibold text-brand-ink mb-1">Confirm Password *</label>
               <div class="relative">
                 <input type="password" id="regConfirmPassword" required minlength="6" placeholder="Repeat password" class="w-full px-3 py-2 pr-10 rounded-xl border border-brand-border bg-brand-cream/60 text-xs font-semibold text-brand-ink focus:outline-none focus:border-brand-ochre" />
-                <button type="button" onclick="togglePasswordVisibility('regConfirmPassword', 'eyeIconConfirm')" class="absolute inset-y-0 right-0 pr-3 flex items-center text-brand-muted hover:text-brand-ochre transition cursor-pointer text-sm" title="Show / Hide Password" aria-label="Toggle password visibility">
-                  <span id="eyeIconConfirm">👁️</span>
+                <button type="button" onmousedown="event.preventDefault()" onclick="togglePasswordVisibility('regConfirmPassword', 'eyeIconConfirm')" class="absolute inset-y-0 right-0 px-2.5 flex items-center justify-center cursor-pointer z-20 outline-none select-none touch-manipulation" title="Click to show/hide password" aria-label="Toggle password visibility">
+                  <span id="eyeIconConfirm" class="flex items-center justify-center pointer-events-none"><svg class="w-5 h-5 text-brand-muted hover:text-brand-ochre transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" /></svg></span>
                 </button>
               </div>
             </div>
@@ -3108,6 +3108,9 @@
       }
     }
 
+    const SVG_EYE_CLOSED = `<svg class="w-5 h-5 text-brand-muted hover:text-brand-ochre transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l18 18" /></svg>`;
+    const SVG_EYE_OPEN = `<svg class="w-5 h-5 text-brand-ochre transition" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" /></svg>`;
+
     function togglePasswordVisibility(inputId, iconId) {
       const input = document.getElementById(inputId);
       const icon = document.getElementById(iconId);
@@ -3115,17 +3118,17 @@
 
       if (input.type === 'password') {
         input.type = 'text';
-        if (icon) icon.innerText = '🙈';
+        if (icon) icon.innerHTML = SVG_EYE_OPEN;
         clearTimeout(input._hideTimer);
         input._hideTimer = setTimeout(() => {
           if (input) {
             input.type = 'password';
-            if (icon) icon.innerText = '👁️';
+            if (icon) icon.innerHTML = SVG_EYE_CLOSED;
           }
-        }, 5000);
+        }, 8000);
       } else {
         input.type = 'password';
-        if (icon) icon.innerText = '👁️';
+        if (icon) icon.innerHTML = SVG_EYE_CLOSED;
         clearTimeout(input._hideTimer);
       }
     }
